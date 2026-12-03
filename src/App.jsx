@@ -38,7 +38,8 @@ function Redireccion({ a }) {
  */
 export default function App() {
   return (
-    <BrowserRouter>
+    // basename: la carpeta del sitio en GitHub Pages ('/colmena-web'; en desarrollo, la raíz).
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Suspense fallback={null}>
         <Routes>
           {/* La animación va sola, sin el nav ni el footer: es la pieza de antes. */}

@@ -15,5 +15,7 @@ export default function ImagenPieza({ pieza }) {
       </span>
     )
   }
-  return <img src={pieza.imagen} alt="" draggable="false" onError={() => setFalta(true)} className="h-full w-full object-contain" />
+  // El JSON guarda "/piezas/x.png": se le antepone la carpeta del sitio (BASE_URL, '/colmena-web/' en GitHub Pages).
+  const src = pieza.imagen.startsWith('/') ? import.meta.env.BASE_URL + pieza.imagen.slice(1) : pieza.imagen
+  return <img src={src} alt="" draggable="false" onError={() => setFalta(true)} className="h-full w-full object-contain" />
 }

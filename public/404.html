@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Colmena</title>
+    <!--
+      GitHub Pages no sabe de rutas de React: si alguien entra directo a
+      /colmena-web/explorar, devuelve esta página. Acá se manda a la raíz del sitio
+      guardando la ruta en la dirección (?/explorar); index.html la restaura antes de
+      que arranque la app. segmentos = 1 porque el sitio vive en /colmena-web/.
+    -->
+    <script>
+      var segmentos = 1
+      var l = window.location
+      l.replace(
+        l.protocol + '//' + l.host +
+          l.pathname.split('/').slice(0, 1 + segmentos).join('/') + '/?/' +
+          l.pathname.slice(1).split('/').slice(segmentos).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash,
+      )
+    </script>
+  </head>
+  <body></body>
+</html>

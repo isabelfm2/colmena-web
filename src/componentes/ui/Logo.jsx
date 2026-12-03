@@ -9,7 +9,8 @@ import { marca } from '../../content/generales'
  * el mismo archivo se lee sobre blanco, negro o color, y en modo oscuro.
  * El alto se da con la clase (por ejemplo "h-12"); el ancho sale solo.
  */
-const MASCARA = 'url(/brand/logo-colmena.svg) center / contain no-repeat'
+// BASE_URL: la carpeta donde vive el sitio ('/' en desarrollo, '/colmena-web/' en GitHub Pages).
+const MASCARA = `url(${import.meta.env.BASE_URL}brand/logo-colmena.svg) center / contain no-repeat`
 
 export default function Logo({ className = 'h-12', enlace = true }) {
   const dibujo = (

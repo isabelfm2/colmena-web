@@ -41,7 +41,7 @@ export const MODELOS: Record<string, ModeloConfig> = {
 
 /** Qué sala del catálogo (id de catalogo_espacios.json) tiene modelo 3D. */
 export const MODELO_POR_SALA: Record<string, string> = {
-  'centro-cultural-recoleta-sala-cronopios': '/models/ccr-sala-cronopios.glb',
+  'centro-cultural-recoleta-sala-cronopios': `${import.meta.env.BASE_URL}models/ccr-sala-cronopios.glb`,
 }
 
 export const modeloDeSala = (salaId: string): string => MODELO_POR_SALA[salaId] ?? ''

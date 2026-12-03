@@ -126,7 +126,7 @@ const hechas: [string, string][] = [
 
 export const piezas3d: Pieza3D[] = hechas.map(([id, nombre]) => ({
   id,
-  archivo: `/piezas/${id}.glb`,
+  archivo: `${import.meta.env.BASE_URL}piezas/${id}.glb`,
   nombre,
   descripcion: DESCRIPCION,
 }))
