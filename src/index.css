@@ -1,0 +1,123 @@
+/* Los colores del sitio viven en un solo archivo, y la tipografía en otro. */
+@import './styles/tokens.css';
+@import './styles/tipografia.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Alto del nav: lo usan las secciones que ocupan la pantalla completa. */
+    --alto-nav: 72px;
+  }
+
+  html {
+    overflow-x: hidden;
+    /* El scroll lo maneja GSAP: nada de scroll-behavior smooth encima. */
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-paper text-texto text-ink antialiased;
+    /* "clip" y no "hidden": hidden convierte al body en un contenedor de
+       scroll y rompe todo lo que usa position: sticky (el header y Nosotras). */
+    overflow-x: clip;
+  }
+
+  /* Foco visible, fino, coherente con la estética de línea. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* ─── Cabecera de página ───
+     El titular de todas las páginas: un solo tamaño y los mismos márgenes. */
+  .page-header {
+    @apply px-margen py-16;
+  }
+  .page-title {
+    @apply m-0 font-display text-titulo font-bold [overflow-wrap:break-word];
+  }
+  .page-subtitle {
+    @apply m-0 mt-4 max-w-[44ch] text-bajada;
+  }
+
+  /* ─── Botones hexagonales de la trama ───
+     Cada botón lleva dos dibujos, uno encima del otro: el hexágono
+     vacío (reposo) y el hexágono relleno (hover). Al pasar el mouse
+     se cambia uno por otro. Los colores salen de tailwind.config.js. */
+  .boton {
+    cursor: pointer;
+    outline: none;
+  }
+  .boton .reposo,
+  .boton .hover {
+    transition: opacity 180ms ease-out;
+  }
+  .boton .hover {
+    opacity: 0;
+  }
+  .boton:hover .hover,
+  .boton:focus-visible .hover {
+    opacity: 1;
+  }
+  .boton:hover .reposo,
+  .boton:focus-visible .reposo {
+    opacity: 0;
+  }
+
+  /* --fondo = el color del hexágono · --trazo = contorno y etiqueta */
+  .boton[data-color] {
+    --fondo: var(--ink);
+    --trazo: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton .reposo,
+    .boton .hover {
+      transition: none;
+    }
+  }
+}
+
+/* ─── IMPRESIÓN (ficha descargable, /resultado/ficha) ───
+   La hoja es A4. Lo que lleve la clase "no-imprimir" no sale en el papel. */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+  .hoja-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media screen {
+  /* En pantalla la hoja se ve como una hoja A4 sobre el fondo. */
+  .hoja-a4 {
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: 0 2px 18px rgba(39, 40, 45, 0.15);
+  }
+}
+
+

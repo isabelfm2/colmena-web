@@ -1,0 +1,3 @@
+Acá van las fotos de la landing.
+Después de copiar un archivo, escribí su nombre en src/content/landingImages.ts.
+Proporción de todos los slots: 1,1547 : 1 (ancho : alto). Tamaño sugerido: 1155 x 1000 px.

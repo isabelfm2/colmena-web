@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────
+   RULETA DE PIEZAS (componentes/piezas/)
+
+   PERILLAS
+     --lado      tamaño de la pieza del frente (es un cuadrado)
+     --radio     qué tan grande es el círculo: más = las del costado más lejos
+     --perfil    cuánto se ven de costado (0 = de frente, 1 = de canto)
+     --chica     tamaño de las que no están al frente
+     --apagada   su opacidad
+     --duracion  la vuelta (500 a 700 ms)
+
+   La primera tanda es para celular; la segunda, de 768 px para arriba.
+   Todo en blanco, negro y grises: acá no van colores de categoría.
+   ───────────────────────────────────────────────────────────── */
+.ruleta {
+  --lado: 68vw;
+  --radio: 46vw;
+  --perfil: 0.55;
+  --chica: 0.82;
+  --apagada: 0.35;
+  --duracion: 600ms;
+
+  position: relative;
+  z-index: 0; /* lo de adentro nunca tapa el nav */
+}
+@media (min-width: 768px) {
+  .ruleta {
+    --lado: min(46vw, 46svh, 520px);
+    --radio: min(40vw, 560px);
+  }
+}
+
+.ruleta-escena {
+  position: relative;
+  height: calc(var(--lado) + 32px);
+  overflow: clip;
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: pan-y; /* el scroll vertical sigue andando; el horizontal es swipe */
+  user-select: none;
+}
+.ruleta-escena[data-agarrada] {
+  cursor: grabbing;
+}
+.ruleta-circulo {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Cada pieza: se corre al centro del círculo, gira hasta su lugar (--giro),
+   vuelve adelante, se endereza y queda un poco de costado según dónde está
+   (--cara). La lista de transformaciones es siempre la misma, así la
+   transición sigue el círculo. */
+.ruleta-pieza {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--lado);
+  height: var(--lado);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: var(--apagada);
+  transform: translate(-50%, -50%) translateZ(calc(var(--radio) * -1)) rotateY(var(--giro)) translateZ(var(--radio))
+    rotateY(calc(var(--giro) * -1)) rotateY(calc(var(--cara) * var(--perfil))) scale(var(--chica));
+  transition:
+    transform var(--duracion) ease-out,
+    opacity var(--duracion) ease-out,
+    visibility var(--duracion);
+}
+.ruleta-pieza[data-lugar='frente'] {
+  opacity: 1;
+  cursor: inherit;
+  transform: translate(-50%, -50%) translateZ(calc(var(--radio) * -1)) rotateY(var(--giro)) translateZ(var(--radio))
+    rotateY(calc(var(--giro) * -1)) rotateY(calc(var(--cara) * var(--perfil))) scale(1);
+}
+.ruleta-pieza[data-lugar='atras'] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* El recuadro gris cuando falta la imagen. */
+.ruleta-falta {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--gris-claro);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* ─── Encima de la pieza del frente ─── */
+.ruleta-capa {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--lado);
+  height: var(--lado);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: ruleta-aparecer 250ms ease-out var(--duracion) both;
+}
+@keyframes ruleta-aparecer {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.ruleta-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+.ruleta-overlay[data-visible] {
+  opacity: 1;
+}
+
+/* El punto: el área para tocar mide 44 px; en reposo se ve un círculo chico. */
+.ruleta-punto {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ruleta-punto::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    inset 200ms ease-out,
+    background-color 200ms ease-out;
+}
+/* Destacada: el círculo crece y se tiñe con el acento (gris, sin categoría). */
+.ruleta-punto[data-activo]:not([data-overlay])::after {
+  inset: -10px;
+  background: var(--acento);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.ruleta-punto[data-activo][data-overlay]::after {
+  background: var(--ink);
+}
+
+.ruleta-cartel {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  animation: ruleta-aparecer 200ms ease-out both;
+}
+.ruleta-cartel[data-lado='derecha'] {
+  margin-left: 40px;
+}
+.ruleta-cartel[data-lado='izquierda'] {
+  translate: -100% 0;
+  margin-left: -40px;
+}
+.ruleta-cartel[data-alto='arriba'] {
+  transform: translateY(-100%);
+}
+/* En el celular no entra al costado: va abajo, a todo el ancho de la pieza. */
+@media (max-width: 767px) {
+  .ruleta-cartel,
+  .ruleta-cartel[data-lado],
+  .ruleta-cartel[data-alto] {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    translate: none;
+    transform: none;
+  }
+  /* Salvo que tape el punto: entonces va arriba. */
+  .ruleta-cartel[data-alto='arriba'] {
+    top: 0;
+    bottom: auto;
+  }
+}
+
+/* ─── Los puntitos de abajo ─── */
+.ruleta-indicador {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.ruleta-indicador::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color 200ms ease-out;
+}
+.ruleta-indicador:hover::after {
+  background: var(--gris);
+}
+.ruleta-indicador[aria-current]::after {
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-pieza,
+  .ruleta-overlay,
+  .ruleta-punto::after {
+    transition: none;
+  }
+  .ruleta-capa,
+  .ruleta-cartel {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

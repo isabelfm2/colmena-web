@@ -1,0 +1,52 @@
+/* ─────────────────────────────────────────────────────────────
+   TIPOGRAFÍA — las dos familias y la escala de tamaños, en un solo lugar.
+   tailwind.config.js solo les pone nombre (text-nota, font-display…).
+
+   DISPLAY (Helvetica)  titulares, nav, números grandes y botones grandes.
+   MONO (IBM Plex Mono) cuerpo y párrafos, labels, metadatos, captions, datos
+                        de tarjetas, listados técnicos, formularios y footer.
+
+   REGLAS DE LA MONO
+   - Entre 12 y 18 px; nunca en titulares ni textos grandes.
+   - Interletrado normal e interlineado 1,5.
+   - Pesos 400 y 500 (lo que se marca en negrita usa 500).
+   - Mayúsculas solo en rótulos cortos, nunca en párrafos.
+
+   La mono se baja de Google Fonts desde index.html.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* Mono */
+  --t-nota: 13px; /* etiquetas, fechas, aclaraciones */
+  --t-texto: 15px; /* cuerpo, campos y listados */
+  --t-bajada: 18px; /* el párrafo que abre una página (el máximo de la mono) */
+
+  /* Display */
+  --t-boton: 16px; /* nav y botones */
+  --t-frase: clamp(14px, 1.5vw, 20px); /* la frase de la entrada: chica, itálica, en una línea */
+  --t-subtitulo: 24px; /* subtítulos y títulos de tarjeta */
+  --t-titulo: clamp(36px, 5vw, 72px); /* títulos de bloque */
+  --t-titular: clamp(48px, 13vw, 208px); /* los titulares tipográficos, uno por pantalla */
+}
+
+@layer base {
+  body {
+    font-family: var(--font-mono);
+    /* Sin negritas inventadas: la mono usa su 500. */
+    font-synthesis-weight: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  /* Todo tamaño grande es display, aunque no sea un título. */
+  [class*='text-subtitulo'],
+  [class*='text-titul'],
+  [class*='text-boton'] {
+    font-family: var(--font-display);
+  }
+}

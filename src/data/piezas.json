@@ -1,0 +1,73 @@
+[
+  {
+    "id": "totem",
+    "nombre": "Tótem de voces [ejemplo]",
+    "codigo": "PZ-01",
+    "descripcion": "[ejemplo] Una torre angosta para escuchar testimonios de a una persona.",
+    "imagen": "/piezas/totem.png",
+    "partes": [
+      { "id": "barra", "nombre": "Barra", "tipo": "barra", "codigo": "BR-01", "medida": "120 × 3 × 3 cm", "material": "aluminio anodizado", "cantidad": 6, "hotspot": { "x": 33, "y": 42 } },
+      { "id": "nexo", "nombre": "Nexo hexagonal", "tipo": "nexo", "codigo": "NX-01", "medida": "8 × 8 × 3 cm", "material": "acero pintado", "cantidad": 8, "hotspot": { "x": 50, "y": 14 } },
+      { "id": "panel", "nombre": "Panel", "tipo": "panel", "codigo": "PN-01", "medida": "104 × 90 × 2 cm", "material": "MDF pintado", "cantidad": 2, "hotspot": { "x": 55, "y": 48 } },
+      { "id": "luz", "nombre": "Luz", "tipo": "luz", "codigo": "LZ-01", "medida": "100 × 2 × 2 cm", "material": "tira LED en perfil", "cantidad": 1, "hotspot": { "x": 66, "y": 24 } },
+      { "id": "base", "nombre": "Base", "tipo": "base", "codigo": "BS-01", "medida": "60 × 52 × 4 cm", "material": "chapa plegada", "cantidad": 1, "hotspot": { "x": 50, "y": 86 } }
+    ]
+  },
+  {
+    "id": "muro",
+    "nombre": "Muro de paneles [ejemplo]",
+    "codigo": "PZ-02",
+    "descripcion": "[ejemplo] Un frente continuo para fotos, textos y documentos.",
+    "imagen": "/piezas/muro.png",
+    "partes": [
+      { "id": "barra", "nombre": "Barra", "tipo": "barra", "codigo": "BR-01", "medida": "120 × 3 × 3 cm", "material": "aluminio anodizado", "cantidad": 10, "hotspot": { "x": 22, "y": 50 } },
+      { "id": "nexo", "nombre": "Nexo hexagonal", "tipo": "nexo", "codigo": "NX-01", "medida": "8 × 8 × 3 cm", "material": "acero pintado", "cantidad": 12, "hotspot": { "x": 34, "y": 20 } },
+      { "id": "panel", "nombre": "Panel", "tipo": "panel", "codigo": "PN-01", "medida": "104 × 90 × 2 cm", "material": "MDF pintado", "cantidad": 4, "hotspot": { "x": 55, "y": 48 } },
+      { "id": "luz", "nombre": "Luz", "tipo": "luz", "codigo": "LZ-01", "medida": "100 × 2 × 2 cm", "material": "tira LED en perfil", "cantidad": 2, "hotspot": { "x": 70, "y": 16 } },
+      { "id": "base", "nombre": "Base", "tipo": "base", "codigo": "BS-01", "medida": "60 × 52 × 4 cm", "material": "chapa plegada", "cantidad": 2, "hotspot": { "x": 30, "y": 86 } }
+    ]
+  },
+  {
+    "id": "mesa",
+    "nombre": "Mesa de archivo [ejemplo]",
+    "codigo": "PZ-03",
+    "descripcion": "[ejemplo] Una mesa baja para consultar materiales entre varias personas.",
+    "imagen": "/piezas/mesa.png",
+    "partes": [
+      { "id": "mesa", "nombre": "Mesa", "tipo": "mesa", "codigo": "MS-01", "medida": "120 × 104 × 75 cm", "material": "multilaminado", "cantidad": 1, "hotspot": { "x": 50, "y": 58 } },
+      { "id": "barra", "nombre": "Barra", "tipo": "barra", "codigo": "BR-01", "medida": "120 × 3 × 3 cm", "material": "aluminio anodizado", "cantidad": 4, "hotspot": { "x": 28, "y": 74 } },
+      { "id": "nexo", "nombre": "Nexo hexagonal", "tipo": "nexo", "codigo": "NX-01", "medida": "8 × 8 × 3 cm", "material": "acero pintado", "cantidad": 4, "hotspot": { "x": 72, "y": 70 } },
+      { "id": "luz", "nombre": "Luz", "tipo": "luz", "codigo": "LZ-01", "medida": "100 × 2 × 2 cm", "material": "tira LED en perfil", "cantidad": 1, "hotspot": { "x": 50, "y": 20 } }
+    ]
+  },
+  {
+    "id": "portico",
+    "nombre": "Pórtico de telas [ejemplo]",
+    "codigo": "PZ-04",
+    "descripcion": "[ejemplo] Un paso que marca la entrada y deja ver a través de las telas.",
+    "imagen": "/piezas/portico.png",
+    "partes": [
+      { "id": "barra", "nombre": "Barra", "tipo": "barra", "codigo": "BR-01", "medida": "120 × 3 × 3 cm", "material": "aluminio anodizado", "cantidad": 9, "hotspot": { "x": 20, "y": 48 } },
+      { "id": "nexo", "nombre": "Nexo hexagonal", "tipo": "nexo", "codigo": "NX-01", "medida": "8 × 8 × 3 cm", "material": "acero pintado", "cantidad": 10, "hotspot": { "x": 50, "y": 12 } },
+      { "id": "tela", "nombre": "Tela", "tipo": "tela", "codigo": "TL-01", "medida": "110 × 220 cm", "material": "lienzo de algodón", "cantidad": 3, "hotspot": { "x": 52, "y": 50 } },
+      { "id": "luz", "nombre": "Luz", "tipo": "luz", "codigo": "LZ-01", "medida": "100 × 2 × 2 cm", "material": "tira LED en perfil", "cantidad": 2, "hotspot": { "x": 78, "y": 22 } },
+      { "id": "base", "nombre": "Base", "tipo": "base", "codigo": "BS-01", "medida": "60 × 52 × 4 cm", "material": "chapa plegada", "cantidad": 2, "hotspot": { "x": 80, "y": 86 } }
+    ]
+  },
+  {
+    "id": "cabina",
+    "nombre": "Cabina de escucha [ejemplo]",
+    "codigo": "PZ-05",
+    "descripcion": "[ejemplo] Un recinto semicerrado para sentarse a escuchar con calma.",
+    "imagen": "/piezas/cabina.png",
+    "partes": [
+      { "id": "barra", "nombre": "Barra", "tipo": "barra", "codigo": "BR-01", "medida": "120 × 3 × 3 cm", "material": "aluminio anodizado", "cantidad": 12, "hotspot": { "x": 20, "y": 40 } },
+      { "id": "nexo", "nombre": "Nexo hexagonal", "tipo": "nexo", "codigo": "NX-01", "medida": "8 × 8 × 3 cm", "material": "acero pintado", "cantidad": 14, "hotspot": { "x": 50, "y": 12 } },
+      { "id": "panel", "nombre": "Panel", "tipo": "panel", "codigo": "PN-01", "medida": "104 × 90 × 2 cm", "material": "MDF pintado", "cantidad": 3, "hotspot": { "x": 74, "y": 46 } },
+      { "id": "tela", "nombre": "Tela", "tipo": "tela", "codigo": "TL-01", "medida": "110 × 220 cm", "material": "lienzo de algodón", "cantidad": 2, "hotspot": { "x": 36, "y": 44 } },
+      { "id": "mesa", "nombre": "Mesa", "tipo": "mesa", "codigo": "MS-01", "medida": "120 × 104 × 75 cm", "material": "multilaminado", "cantidad": 1, "hotspot": { "x": 52, "y": 66 } },
+      { "id": "luz", "nombre": "Luz", "tipo": "luz", "codigo": "LZ-01", "medida": "100 × 2 × 2 cm", "material": "tira LED en perfil", "cantidad": 1, "hotspot": { "x": 66, "y": 22 } },
+      { "id": "base", "nombre": "Base", "tipo": "base", "codigo": "BS-01", "medida": "60 × 52 × 4 cm", "material": "chapa plegada", "cantidad": 3, "hotspot": { "x": 26, "y": 86 } }
+    ]
+  }
+]

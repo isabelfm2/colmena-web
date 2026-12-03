@@ -1,0 +1,57 @@
+/* ─────────────────────────────────────────────────────────────
+   ENTRADAS (componentes/ui/Entra.jsx)
+
+   PERILLAS
+     --escalon   demora entre un elemento y el siguiente de su grupo
+     --duracion  cuánto tarda cada movimiento (400 a 600 ms)
+     distancias  entre 16 y 40 px
+   ───────────────────────────────────────────────────────────── */
+.entra {
+  --escalon: 80ms;
+  --duracion: 500ms;
+  opacity: 0;
+  transition:
+    opacity var(--duracion) ease-out,
+    transform var(--duracion) ease-out;
+  transition-delay: calc(var(--orden, 0) * var(--escalon));
+}
+.entra--sube {
+  transform: translateY(32px);
+}
+.entra--sube-rapido {
+  /* El título del hero: sube poco y rápido. */
+  --escalon: 110ms;
+  --duracion: 380ms;
+  transform: translateY(24px);
+}
+.entra--izq {
+  --duracion: 560ms;
+  transform: translateX(-40px);
+}
+.entra--der {
+  --duracion: 560ms;
+  transform: translateX(40px);
+}
+.entra--fade {
+  --duracion: 600ms;
+}
+
+/* "none" y no translate(0): así no cambia cómo se posiciona lo de adentro. */
+.entra[data-visto] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media print {
+  .entra {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,75 @@
+/* ─────────────────────────────────────────────────────────────
+   CONSTRUCCIÓN DE LOS HEXÁGONOS (componentes/ui/Hex.jsx)
+
+   La misma línea de la animación: punteada, fina, con una cruz en cada
+   vértice.
+   ───────────────────────────────────────────────────────────── */
+/* Las cruces y los trazos se achican con la celda. Quien dibuje hexágonos chicos
+   pone la clase .hex-escala y --celda (el ancho de una celda, en px). */
+.hex-escala {
+  --cruz: clamp(7px, calc(var(--celda, 288px) * 0.045), 11px);
+  --trazo-foto: clamp(1.4px, calc(var(--celda, 288px) * 0.0087), 2.5px);
+  --punto: clamp(3.5px, calc(var(--celda, 288px) * 0.0226), 6.5px);
+}
+.hex-construccion {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+/* Sobre la foto la construcción invierte lo que tiene debajo: se lee tanto en
+   las zonas claras como en las oscuras. */
+.sobre-foto .hex-construccion {
+  color: var(--blanco);
+  mix-blend-mode: difference;
+}
+.sobre-foto .hex-construccion polygon {
+  stroke-width: var(--trazo-foto, 2.5px);
+}
+/* Contorno fino y continuo, en lugar de punteado. */
+.sobre-foto .hex-borde .hex-construccion polygon,
+.sobre-foto .hex-borde .hex-construccion path,
+.hex-borde .hex-construccion polygon,
+.hex-borde .hex-construccion path {
+  stroke-width: 1px;
+  stroke-dasharray: none;
+}
+.hex-construccion svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hex-construccion polygon,
+.hex-construccion path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1px var(--punto, 6.5px);
+}
+.hex-cruz {
+  position: absolute;
+  width: var(--cruz, 11px);
+  height: var(--cruz, 11px);
+  transform: translate(-50%, -50%);
+}
+.hex-cruz::before,
+.hex-cruz::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.hex-cruz::before {
+  top: calc(50% - 0.5px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+.hex-cruz::after {
+  top: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 100%;
+}

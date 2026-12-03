@@ -1,0 +1,3 @@
+Acá van los modelos 3D (.glb) de las salas, con la escala en metros y Y hacia arriba.
+Para asociar uno a una sala: escribir su ruta (por ejemplo /models/ccr-sala-cronopios.glb)
+en el campo "modelo" de src/data/espacios.json y cargar sus medidas en src/config/viewer.ts (MODELOS).

@@ -1,0 +1,14 @@
+FOTOS DE LAS SALAS (carrusel del catálogo)
+
+1. Copiá la foto en esta carpeta, por ejemplo:  proa-sala-1.jpg
+2. Agregala en src/content/fotosSalas.ts, con el id de la sala:
+      'proa-sala-1': '/img/salas/proa-sala-1.jpg',
+   (los ids están en src/data/catalogo_espacios.json)
+
+La tarjeta es vertical (4:5). La foto se recorta sola para llenarla. Tamaño
+sugerido: 1120 x 1400 px. Una sala sin foto muestra su nombre en grande.
+
+MAPA
+Las salas del mapa todavía son de ejemplo (src/data/espacios.json): el catálogo
+no trae coordenadas. Ahí, "direccion" es opcional y, si está, el link a Google
+Maps la busca; si no, usa "lat" y "lng".

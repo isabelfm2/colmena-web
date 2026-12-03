@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ej-01",
+    "titulo": "[ejemplo] Voces del exilio",
+    "categoria": "migratoria",
+    "espacioId": "centro-cultural-recoleta",
+    "salaId": "centro-cultural-recoleta-sala-cronopios",
+    "desde": "2026-09-01",
+    "hasta": "2027-03-31",
+    "ejemplo": true
+  },
+  {
+    "id": "ej-02",
+    "titulo": "[ejemplo] Plaza y pañuelo",
+    "categoria": "civico-politica",
+    "espacioId": "centro-cultural-recoleta",
+    "desde": "2026-10-15",
+    "hasta": "2027-02-28",
+    "ejemplo": true
+  },
+  {
+    "id": "ej-03",
+    "titulo": "[ejemplo] Trazos de barrio",
+    "categoria": "artistica",
+    "espacioId": "usina-del-arte",
+    "desde": "2026-08-20",
+    "hasta": "2027-01-20",
+    "ejemplo": true
+  },
+  {
+    "id": "ej-04",
+    "titulo": "[ejemplo] Valijas",
+    "categoria": "migratoria",
+    "espacioId": "proa",
+    "desde": "2026-11-01",
+    "hasta": "2027-04-30",
+    "ejemplo": true
+  },
+  {
+    "id": "ej-05",
+    "titulo": "[ejemplo] Archivo de la calle",
+    "categoria": "civico-politica",
+    "espacioId": "museo-de-arte-moderno",
+    "desde": "2026-09-10",
+    "hasta": "2027-03-10",
+    "ejemplo": true
+  },
+  {
+    "id": "ej-06",
+    "titulo": "[ejemplo] Mapa sonoro",
+    "categoria": "artistica",
+    "espacioId": "centro-cultural-borges",
+    "desde": "2026-11-20",
+    "hasta": "2027-01-31",
+    "ejemplo": true
+  }
+]

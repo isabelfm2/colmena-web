@@ -1,0 +1,26 @@
+{
+  "nota": "Dónde está cada espacio del catálogo (id de catalogo_espacios.json). Lat y lng son aproximadas. Barrio y dirección: revisar antes de publicar.",
+  "espacios": [
+    { "id": "centro-cultural-recoleta", "lat": -34.5877, "lng": -58.3935, "barrio": "Recoleta", "direccion": "Junín 1930" },
+    { "id": "palacio-libertad", "lat": -34.6048, "lng": -58.3706, "barrio": "San Nicolás", "direccion": "Sarmiento 151" },
+    { "id": "ciudad-cultural-konex", "lat": -34.6029, "lng": -58.4125, "barrio": "Almagro", "direccion": "Sarmiento 3131" },
+    { "id": "usina-del-arte", "lat": -34.6342, "lng": -58.3591, "barrio": "La Boca", "direccion": "Agustín R. Caffarena 1" },
+    { "id": "proa", "lat": -34.6403, "lng": -58.3629, "barrio": "La Boca", "direccion": "Av. Don Pedro de Mendoza 1929" },
+    { "id": "centro-cultural-borges", "lat": -34.6, "lng": -58.375, "barrio": "San Nicolás", "direccion": "Viamonte 525" },
+    { "id": "museo-de-arte-moderno", "lat": -34.6215, "lng": -58.3697, "barrio": "San Telmo", "direccion": "Av. San Juan 350" }
+  ],
+  "barrios": [
+    { "nombre": "Recoleta", "lat": -34.588, "lng": -58.393 },
+    { "nombre": "Retiro", "lat": -34.592, "lng": -58.375 },
+    { "nombre": "Palermo", "lat": -34.58, "lng": -58.43 },
+    { "nombre": "Almagro", "lat": -34.607, "lng": -58.42 },
+    { "nombre": "Balvanera", "lat": -34.609, "lng": -58.4 },
+    { "nombre": "San Nicolás", "lat": -34.602, "lng": -58.377 },
+    { "nombre": "Monserrat", "lat": -34.613, "lng": -58.379 },
+    { "nombre": "Puerto Madero", "lat": -34.612, "lng": -58.362 },
+    { "nombre": "San Telmo", "lat": -34.621, "lng": -58.372 },
+    { "nombre": "La Boca", "lat": -34.635, "lng": -58.363 },
+    { "nombre": "Barracas", "lat": -34.645, "lng": -58.38 },
+    { "nombre": "Caballito", "lat": -34.618, "lng": -58.44 }
+  ]
+}

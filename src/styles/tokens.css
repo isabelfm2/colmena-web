@@ -1,0 +1,118 @@
+/* ─────────────────────────────────────────────────────────────
+   TOKENS DE COLOR — la única fuente de colores del sitio.
+
+   Todo lo demás (tailwind.config.js, componentes, src/lib/memoria.ts)
+   lee estas variables. Nada más define colores sueltos.
+
+   - Marca / estructura: --ink (negro) y --paper (blanco). --marca es el naranja
+     de Artística (#EB4B11); hoy no se ve en pantalla (solo la animación
+     archivada de lib/construccion.ts la lee). Si se confunde con Artística,
+     el uso va en negro.
+   - Grises: --gris (textos secundarios) y --gris-claro (fondos y bordes suaves).
+   - Categorías: cada una es un PAR ya resuelto. --cat-<x> es el fondo y
+     --cat-<x>-texto el color del texto que va encima. También con nombre directo:
+     --civica-bg / --civica-fg, --migratoria-bg / --migratoria-fg,
+     --artistica-bg / --artistica-fg. Los pares son iguales en claro y oscuro.
+
+   Cada color tiene su versión "-rgb" (tres números) para que Tailwind
+   pueda aplicarle opacidad (por ejemplo text-ink/70).
+
+   REGLAS DE USO
+   1. UN color de categoría = se habla de ESA categoría (tarjetas, etiquetas,
+      filtros, marcadores del mapa, fechas del calendario, recorrido o render).
+   2. Los TRES juntos y parejos = Colmena en general (las bandas del hero, los
+      tres hexágonos del gráfico).
+   3. Todo lo demás, en blanco, negro y grises.
+   4. Saltos de color: uno o dos por página, como mucho.
+   5. Sobre un color de categoría, SIEMPRE su par: Artística #DBF58A sobre
+      #EB4B11; Migratoria #DB2A85 sobre #F7F5BC; Cívico-política #7CD0DA sobre
+      #38296E. Nunca blanco ni negro encima.
+   6. Migratoria (#F7F5BC) sobre blanco no se lee: ahí va su magenta o queda de fondo.
+   ───────────────────────────────────────────────────────────── */
+
+/* MODO CLARO / OSCURO — el atributo data-theme="light|dark" va en <html>
+   (lo pone el script de index.html antes de pintar y el botón Claro / Oscuro).
+   En oscuro: fondo #1A1818 y tinta #F4F2EE. Los pares de categoría no cambian. */
+:root,
+:root[data-theme='light'] {
+  /* Marca / estructura */
+  --marca: #eb4b11;
+  --marca-rgb: 235 75 17;
+  --ink: #000000;
+  --ink-rgb: 0 0 0;
+  --paper: #ffffff;
+  --paper-rgb: 255 255 255;
+
+  /* Grises neutros */
+  --gris: #6b6a66;
+  --gris-rgb: 107 106 102;
+  --gris-claro: #d9d9d6;
+  --gris-claro-rgb: 217 217 214;
+
+  /* Cívico-política: violeta oscuro, texto celeste */
+  --cat-civico: #38296e;
+  --cat-civico-rgb: 56 41 110;
+  --cat-civico-texto: #7cd0da;
+  --cat-civico-texto-rgb: 124 208 218;
+  --civica-bg: var(--cat-civico);
+  --civica-fg: var(--cat-civico-texto);
+
+  /* Migratoria: crema, texto magenta */
+  --cat-migratoria: #f7f5bc;
+  --cat-migratoria-rgb: 247 245 188;
+  --cat-migratoria-texto: #db2a85;
+  --cat-migratoria-texto-rgb: 219 42 133;
+  --migratoria-bg: var(--cat-migratoria);
+  --migratoria-fg: var(--cat-migratoria-texto);
+
+  /* Artística: naranja rojizo, texto verde lima */
+  --cat-artistica: #eb4b11;
+  --cat-artistica-rgb: 235 75 17;
+  --cat-artistica-texto: #dbf58a;
+  --cat-artistica-texto-rgb: 219 245 138;
+  --artistica-bg: var(--cat-artistica);
+  --artistica-fg: var(--cat-artistica-texto);
+
+  /* Acento neutro (sin categoría): resalta una parte en Piezas expositivas. */
+  --acento: rgb(var(--ink-rgb) / 0.28);
+
+  /* Mapa: relleno y borde de los barrios, y el blanco de los marcadores. */
+  --mapa-base: #f4f2ee;
+  --mapa-borde: rgb(var(--ink-rgb) / 0.25);
+  --blanco: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  --ink: #f4f2ee;
+  --ink-rgb: 244 242 238;
+  --paper: #1a1818;
+  --paper-rgb: 26 24 24;
+
+  --gris: #a3a29d;
+  --gris-rgb: 163 162 157;
+  --gris-claro: #2e2b2b;
+  --gris-claro-rgb: 46 43 43;
+
+  --mapa-base: #1a1818;
+  --mapa-borde: rgb(var(--ink-rgb) / 0.2);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* La ficha para imprimir siempre sale en claro. */
+@media print {
+  :root[data-theme='dark'] {
+    --ink: #000000;
+    --ink-rgb: 0 0 0;
+    --paper: #ffffff;
+    --paper-rgb: 255 255 255;
+    --gris: #6b6a66;
+    --gris-rgb: 107 106 102;
+    --gris-claro: #d9d9d6;
+    --gris-claro-rgb: 217 217 214;
+  }
+}

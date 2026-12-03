@@ -1,0 +1,93 @@
+/* ─────────────────────────────────────────────────────────────
+   GRÁFICO DE NOSOTRAS (componentes/nosotras/GraficoConstruccion.jsx)
+
+   Trazo fino y cruces de construcción, como el resto del sitio. Las
+   transiciones son cortas: solo suavizan el avance del scroll.
+   ───────────────────────────────────────────────────────────── */
+.grafico-grupo {
+  transition: transform 200ms ease-out;
+}
+.grafico-linea,
+.grafico-punteada,
+.grafico-cruz {
+  fill: none;
+  stroke: var(--ink);
+}
+.grafico-linea {
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  transition:
+    stroke-dashoffset 200ms ease-out,
+    opacity 120ms linear;
+}
+.grafico-punteada {
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6;
+  transition: opacity 200ms ease-out;
+}
+.grafico-cruz {
+  stroke-width: 1px;
+  transition: opacity 200ms ease-out;
+}
+.grafico-relleno,
+.grafico-hueco {
+  transition: opacity 300ms ease-out;
+}
+.grafico-hueco polygon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+.grafico-boton {
+  transition:
+    opacity 300ms ease-out,
+    background-color 150ms,
+    color 150ms;
+}
+.grafico-boton:focus-visible {
+  opacity: 1;
+}
+
+/* Sin movimiento: cada paso muestra su estado ya terminado. */
+@media (prefers-reduced-motion: reduce) {
+  .grafico * {
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LOS PASOS: escala tipográfica fija (etiqueta, título, párrafo).
+   Los espacios son múltiplos de 8 px; todo sobre el mismo borde izquierdo.
+   ───────────────────────────────────────────────────────────── */
+.paso-etiqueta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.paso-titulo {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.paso-texto {
+  max-width: 420px;
+  margin: 24px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* En escritorio el texto de cada paso queda fijo debajo de la barra mientras se recorre su tramo. */
+@media (min-width: 768px) {
+  .paso-sticky {
+    position: sticky;
+    top: calc(var(--alto-nav) + 40px);
+  }
+}

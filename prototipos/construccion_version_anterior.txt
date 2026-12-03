@@ -1,0 +1,537 @@
+// ─────────────────────────────────────────────────────────────
+//  CONSTRUCCIÓN — hexágonos que se construyen y reaccionan al cursor
+//
+//  Lógica pura (sin React ni DOM): recibe el tamaño, el puntero y los
+//  colores, y dibuja en un contexto 2D que le pasan.
+//
+//  Qué hace
+//   1. ENTRADA (corta): los hexágonos se construyen como antes, cada uno
+//      colgado de un vértice de otro, de 5 tamaños, algunos abiertos. Dura
+//      CONFIG.entrada.duracion segundos y después ya no nace ninguno más.
+//   2. REPOSO: cada hexágono queda en trazo fino y casi transparente, con
+//      un respirar leve. Cada uno tiene su propio estilo (sólido o punteado,
+//      negro o naranja de la marca, con o sin cruz en el centro), fijado por
+//      su número de orden: el patrón es el mismo en cada carga.
+//   3. REACCIÓN: un punto de influencia sigue al cursor (o al dedo; sin
+//      puntero recorre una trayectoria lenta). Cada hexágono tiene una
+//      "energía" que sube rápido cerca del punto y decae despacio, así el
+//      cursor deja estela: más opacidad, un poco más de tamaño, la cruz
+//      aparece y el punteado corre.
+//
+//  CÓMO CAMBIARLO: todo lo que se ajusta está en CONFIG, acá abajo.
+//  El naranja es el token --marca (src/styles/tokens.css).
+// ─────────────────────────────────────────────────────────────
+
+export const CONFIG = {
+  // ── Geometría (la de siempre) ──
+  /** Tamaños de hexágono, como múltiplos de la unidad U, y su frecuencia relativa. */
+  tamanos: [0.5, 0.8, 1.2, 1.8, 2.8],
+  pesos: [3, 4, 3, 2, 1],
+  /** La unidad U (px): una fracción del lado menor del área, con un mínimo. */
+  unidadMinima: 34,
+  unidadDivisor: 17,
+  /** Tope de hexágonos: área / (U² × este número), entre mínimo y máximo. */
+  topeDensidad: 26,
+  topeMinimo: 22,
+  topeMaximo: 44,
+
+  // ── Entrada: la construcción inicial, corta ──
+  entrada: {
+    /** Segundos durante los que pueden nacer hexágonos nuevos. */
+    duracion: 2.4,
+    /** Cada cuántos segundos nace uno. */
+    intervalo: 0.05,
+    /** Cuántos pueden estar dibujándose a la vez. */
+    simultaneos: 8,
+    /** Velocidad a la que se dibuja cada arista (px por segundo). */
+    velocidadTrazo: 1400,
+    /** Energía con la que nace un hexágono: se ve fuerte y se apaga a su reposo. */
+    brillo: 0.75,
+  },
+
+  // ── Dibujo ──
+  /** Grosor del trazo (px). Fino: arriba va texto. Con DPR 1 se puede bajar a 0.75. */
+  grosor: 1,
+  grosorDpr1: 1,
+  /** Estilos de trazo y su frecuencia (suman 100). Los guiones son [raya, hueco] en px. */
+  estilos: [
+    { nombre: 'solido', porcentaje: 55, guion: [] as number[], redondo: false },
+    { nombre: 'punteadoLargo', porcentaje: 25, guion: [8, 5], redondo: false },
+    { nombre: 'punteadoCorto', porcentaje: 20, guion: [0.1, 4], redondo: true },
+  ],
+  /** De cada 100 hexágonos, cuántos van en el naranja de la marca (el resto, en negro). */
+  porcentajeMarca: 35,
+  /** De cada 100 hexágonos, cuántos tienen la cruz del centro siempre visible. */
+  porcentajeCruz: 30,
+  /** Largo de los brazos de la cruz, como fracción del radio del hexágono. */
+  brazoCruz: 0.25,
+
+  // ── Reposo ──
+  /** Opacidad en reposo: cada hexágono tiene la suya entre estos dos valores. */
+  reposo: { min: 0.12, max: 0.18 },
+  /** Respirar: cuánto sube y baja la opacidad y cada cuántos segundos (entre min y max, según la fase). */
+  respiro: { amplitud: 0.03, periodoMin: 6, periodoMax: 10 },
+
+  // ── Reacción al puntero ──
+  /** Radio de influencia (px). */
+  radioInfluencia: 220,
+  /** Cuánto se acerca el punto al cursor por cuadro a 60 fps (0 a 1). */
+  seguimiento: 0.18,
+  /** Qué tan rápido sube la energía (más alto = más rápido) y cuánto tarda en apagarse (segundos). */
+  subida: 14,
+  decaimiento: 0.8,
+  /** Con energía 1: opacidad, escala extra (0,08 = hasta 1,08) y velocidad del punteado (px por segundo). */
+  opacidadMaxima: 0.9,
+  escalaMaxima: 0.08,
+  velocidadPunteado: 70,
+  /** Los hexágonos más cercanos al punto se rellenan con esta opacidad del color de su trazo (0 = ninguno). */
+  relleno: { cantidad: 6, opacidad: 0.05 },
+
+  // ── Sin puntero: el punto recorre una trayectoria lenta (tipo Lissajous) ──
+  paseo: { ciclo: 25, ancho: 0.38, alto: 0.3 },
+
+  // ── Zona del texto: acá la opacidad no pasa de un tope, para que el texto se lea ──
+  textZone: {
+    /** Alto de la franja, como fracción del alto del área (0,30 = 30 %). */
+    TEXT_ZONE_HEIGHT: 0.3,
+    /** De qué borde cuenta la franja: 'arriba' o 'abajo'. */
+    desde: 'arriba' as 'arriba' | 'abajo',
+    /** Opacidad máxima dentro de la franja. */
+    opacidadMaxima: 0.35,
+  },
+}
+
+/** Una constante suelta, para quien la busque por nombre. */
+export const TEXT_ZONE_HEIGHT = CONFIG.textZone.TEXT_ZONE_HEIGHT
+
+/** Semilla de la construcción: cambiarla da otra distribución (siempre la misma para la misma). */
+const SEMILLA = 20261202
+
+const D2R = Math.PI / 180
+
+// Hexágonos "pointy": las normales de sus lados están a 0°, 60° y 120°;
+// el apotema vale r·cos30°. Sirve para los tests de superposición.
+const AX: Pt[] = [0, 60, 120].map((a) => [Math.cos(a * D2R), Math.sin(a * D2R)] as Pt)
+const AP = Math.cos(30 * D2R)
+
+/** ¿Se superponen los interiores de dos hexágonos (SAT con 3 normales)? Tocarse por vértice o por lado se permite. */
+function hexOverlap(cx: number, cy: number, r: number, h: { cx: number; cy: number; r: number }) {
+  for (const [nx, ny] of AX) if (Math.abs((h.cx - cx) * nx + (h.cy - cy) * ny) >= AP * (r + h.r) - 0.6) return false
+  return true
+}
+
+type Pt = [number, number]
+interface Arista { a: Pt; b: Pt; ia: number; ib: number }
+interface Hex {
+  cx: number; cy: number; r: number; pts: Pt[]; edges: Arista[]
+  /** Cuántas aristas lleva dibujadas (con decimales). */
+  p: number
+  /** Cuántas aristas tiene en total. */
+  n: number
+  built: boolean
+  /** Si nació colgado de un vértice de otro hexágono. */
+  colgado: boolean
+  /** Índice de la arista por la que empieza. */
+  j: number
+  // ── Lo fijo de cada hexágono (sale de su número de orden) ──
+  estilo: number
+  marca: boolean
+  cruz: boolean
+  reposo: number
+  fase: number
+  periodo: number
+  // ── Lo que cambia ──
+  energia: number
+  /** Cuánto corrió el punteado (px). */
+  corrido: number
+  /** Si está entre los más cercanos al punto, se rellena un poco. */
+  cerca: boolean
+}
+interface Vert { x: number; y: number; hex: Hex; uses: number; ang: number }
+
+export interface Colores {
+  /** Color de las líneas negras. */
+  ink: string
+  /** El naranja de la marca (--marca). */
+  marca: string
+}
+
+export interface OpcionesConstruccion {
+  /** Fuente de números al azar para la geometría. Sin ella se usa una semilla fija: el mismo tamaño da la misma construcción. */
+  random?: () => number
+  /** Dibuja el estado final sin animación (prefers-reduced-motion). */
+  reducido?: boolean
+}
+
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
+const suave = (t: number) => {
+  const x = clamp(t, 0, 1)
+  return x * x * (3 - 2 * x)
+}
+
+/** Un azar con semilla: el mismo número da siempre la misma serie. */
+function mulberry32(semilla: number) {
+  let a = semilla >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export class Construccion {
+  W = 0
+  H = 0
+  U = 40
+  MAX = 36
+  colores: Colores = { ink: '#1A1818', marca: '#F26A21' }
+  /** El puntero en coordenadas del área de dibujo (mouse o dedo). */
+  mouse = { x: -999, y: -999, inside: false, lx: -999, ly: -999 }
+  /** Ya no se dibuja la guía del cursor; queda para no cambiar la interfaz. */
+  guiaActiva = true
+
+  private hexes: Hex[] = []
+  private verts: Vert[] = []
+  private now = 0
+  private autoAcc = 0
+  private contador = 0
+  private foco = { x: 0, y: 0 }
+  private rnd: () => number
+  /** Si el azar es el de la semilla fija (se vuelve a sembrar al reiniciar) o uno que pasaron de afuera. */
+  private sembrado: boolean
+  private reducido: boolean
+
+  constructor(opciones: OpcionesConstruccion = {}) {
+    this.sembrado = !opciones.random
+    this.rnd = opciones.random ?? mulberry32(SEMILLA)
+    this.reducido = Boolean(opciones.reducido)
+  }
+
+  private azar(a: number, b: number) {
+    return a + this.rnd() * (b - a)
+  }
+
+  /** Cantidad de hexágonos (para tests y para mostrar). */
+  get cantidad() {
+    return this.hexes.length
+  }
+
+  private pickSize() {
+    const { tamanos, pesos } = CONFIG
+    let t = this.rnd() * pesos.reduce((a, b) => a + b)
+    let i = 0
+    while (t > pesos[i]) {
+      t -= pesos[i]
+      i++
+    }
+    return tamanos[i] * this.U
+  }
+
+  /** Tamaño del área: reinicia la construcción desde cero. */
+  resize(W: number, H: number) {
+    this.W = W
+    this.H = H
+    this.U = Math.max(CONFIG.unidadMinima, Math.min(W, H) / CONFIG.unidadDivisor)
+    this.MAX = clamp(Math.round((W * H) / (this.U * this.U * CONFIG.topeDensidad)), CONFIG.topeMinimo, CONFIG.topeMaximo)
+    this.reiniciar()
+  }
+
+  reiniciar() {
+    this.hexes = []
+    this.verts = []
+    this.now = 0
+    this.autoAcc = 0
+    this.contador = 0
+    if (this.sembrado) this.rnd = mulberry32(SEMILLA)
+    this.foco = { x: this.W / 2, y: this.H / 2 }
+    this.makeHex(this.W * 0.68, this.H * 0.42, 2.2 * this.U, Math.floor(this.rnd() * 6), null)
+  }
+
+  setColores(c: Colores) {
+    this.colores = c
+  }
+
+  setMouse(x: number, y: number, dentro: boolean) {
+    this.mouse.x = x
+    this.mouse.y = y
+    this.mouse.inside = dentro
+    if (dentro && this.mouse.lx < -900) {
+      this.mouse.lx = x
+      this.mouse.ly = y
+    }
+  }
+
+  private coincident(e: Arista) {
+    const mx = (e.a[0] + e.b[0]) / 2
+    const my = (e.a[1] + e.b[1]) / 2
+    for (const h of this.hexes) {
+      if (Math.hypot(h.cx - mx, h.cy - my) > h.r + 2) continue
+      for (const f of h.edges) {
+        const d1 = Math.hypot(f.a[0] - e.a[0], f.a[1] - e.a[1]) + Math.hypot(f.b[0] - e.b[0], f.b[1] - e.b[1])
+        const d2 = Math.hypot(f.a[0] - e.b[0], f.a[1] - e.b[1]) + Math.hypot(f.b[0] - e.a[0], f.b[1] - e.a[1])
+        if (d1 < 3 || d2 < 3) return true
+      }
+    }
+    return false
+  }
+
+  /** Los atributos fijos de un hexágono, a partir de su número de orden. */
+  private atributos(indice: number) {
+    const r = mulberry32(indice * 7919 + 104729)
+    const a = r() * 100
+    let acumulado = 0
+    let estilo = 0
+    for (let i = 0; i < CONFIG.estilos.length; i++) {
+      acumulado += CONFIG.estilos[i].porcentaje
+      if (a < acumulado) {
+        estilo = i
+        break
+      }
+    }
+    const marca = r() * 100 < CONFIG.porcentajeMarca
+    const cruz = r() * 100 < CONFIG.porcentajeCruz
+    const reposo = CONFIG.reposo.min + r() * (CONFIG.reposo.max - CONFIG.reposo.min)
+    const fase = r() * Math.PI * 2
+    const periodo = CONFIG.respiro.periodoMin + r() * (CONFIG.respiro.periodoMax - CONFIG.respiro.periodoMin)
+    return { estilo, marca, cruz, reposo, fase, periodo }
+  }
+
+  private makeHex(cx: number, cy: number, r: number, j: number, parentVert: Vert | null) {
+    const pts: Pt[] = []
+    for (let k = 0; k < 6; k++) {
+      const a = (60 * k - 90) * D2R
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)])
+    }
+    let edges: Arista[] = []
+    for (let i = 0; i < 6; i++) {
+      const a = (j + i) % 6
+      const b = (j + i + 1) % 6
+      edges.push({ a: pts[a], b: pts[b], ia: a, ib: b })
+    }
+    // algunos hexágonos quedan abiertos, como en los paneles
+    const omit = this.rnd() < (parentVert ? 0.3 : 0.4) ? (this.rnd() < 0.5 ? 1 : 2) : 0
+    edges = edges.slice(0, 6 - omit).filter((e) => !this.coincident(e))
+    if (!edges.length) return null
+    const h: Hex = {
+      cx, cy, r, pts, edges, p: 0, n: edges.length, built: false, colgado: parentVert !== null, j,
+      ...this.atributos(this.contador++),
+      energia: this.reducido ? 0 : CONFIG.entrada.brillo,
+      corrido: 0,
+      cerca: false,
+    }
+    this.hexes.push(h)
+    if (parentVert) parentVert.uses++
+    return h
+  }
+
+  private addVerts(h: Hex) {
+    const seen = new Set<number>()
+    for (const e of h.edges) {
+      for (const [pt, idx] of [[e.a, e.ia], [e.b, e.ib]] as [Pt, number][]) {
+        if (seen.has(idx)) continue
+        seen.add(idx)
+        this.verts.push({ x: pt[0], y: pt[1], hex: h, uses: idx === h.j && h.colgado ? 1 : 0, ang: Math.atan2(pt[1] - h.cy, pt[0] - h.cx) })
+      }
+    }
+  }
+
+  /** Intenta colgar un hexágono nuevo de un vértice, creciendo hacia "target" (radianes). */
+  private attach(v: Vert, target: number, r: number) {
+    const { W, H } = this
+    const order: { j: number; cx: number; cy: number; da: number }[] = []
+    for (let j = 0; j < 6; j++) {
+      const aj = (60 * j - 90) * D2R
+      const cx = v.x - r * Math.cos(aj)
+      const cy = v.y - r * Math.sin(aj)
+      let da = Math.atan2(cy - v.y, cx - v.x) - target
+      da = Math.abs(Math.atan2(Math.sin(da), Math.cos(da)))
+      order.push({ j, cx, cy, da })
+    }
+    order.sort((a, b) => a.da - b.da)
+    for (const o of order) {
+      if (o.cx < -r * 0.5 || o.cx > W + r * 0.5 || o.cy < -r * 0.5 || o.cy > H + r * 0.5) continue
+      if (o.da > 100 * D2R) continue
+      if (this.hexes.some((h) => hexOverlap(o.cx, o.cy, r, h))) continue
+      const h = this.makeHex(o.cx, o.cy, r, o.j, v)
+      if (h) return h
+    }
+    return null
+  }
+
+  private spawnAuto() {
+    const { W, H, U } = this
+    const pool = this.verts.filter((v) => v.uses < 2 && v.x > -U && v.x < W + U && v.y > -U && v.y < H + U)
+    if (!pool.length) return false
+    const v = pool[Math.floor(this.rnd() * pool.length)]
+    const out = v.ang + this.azar(-0.7, 0.7)
+    return Boolean(this.attach(v, out, this.pickSize()))
+  }
+
+  /** El punto al que apunta la influencia: el puntero, o un paseo lento si no hay. */
+  private objetivo() {
+    if (this.mouse.inside) return { x: this.mouse.x, y: this.mouse.y }
+    const { ciclo, ancho, alto } = CONFIG.paseo
+    const t = (this.now / ciclo) * Math.PI * 2
+    return { x: this.W * (0.5 + ancho * Math.sin(t)), y: this.H * (0.5 + alto * Math.sin(1.5 * t + 0.8)) }
+  }
+
+  /** Avanza la simulación "dt" segundos. */
+  update(dt: number) {
+    this.now += dt
+    const { entrada } = CONFIG
+
+    // ── Construcción: las aristas se dibujan; solo durante la entrada nacen hexágonos nuevos ──
+    const velocidad = this.reducido ? 9999 : entrada.velocidadTrazo
+    for (const h of this.hexes) {
+      if (!h.built) {
+        h.p = Math.min(h.n, h.p + (dt * velocidad) / h.r)
+        if (h.p >= h.n) {
+          h.built = true
+          this.addVerts(h)
+        }
+      }
+    }
+    this.autoAcc += dt
+    if (!this.reducido && this.now < entrada.duracion && this.autoAcc > entrada.intervalo) {
+      this.autoAcc = 0
+      if (this.hexes.length < this.MAX && this.hexes.filter((h) => !h.built).length < entrada.simultaneos) {
+        // Si el vértice elegido no tiene lugar, se prueba con otros.
+        for (let i = 0; i < 4 && !this.spawnAuto(); i++);
+      }
+    }
+    if (this.reducido) {
+      while (this.hexes.length < this.MAX * 0.6) {
+        const n = this.hexes.length
+        this.spawnAuto()
+        if (this.hexes.length === n) break
+      }
+    }
+    if (this.reducido) return
+
+    // ── El punto de influencia sigue al objetivo con lerp ──
+    const obj = this.objetivo()
+    const k = 1 - Math.pow(1 - CONFIG.seguimiento, dt * 60)
+    this.foco.x += (obj.x - this.foco.x) * k
+    this.foco.y += (obj.y - this.foco.y) * k
+
+    // ── Energía de cada hexágono: sube rápido, decae despacio ──
+    const baja = Math.exp(-dt / CONFIG.decaimiento)
+    const sube = Math.min(1, dt * CONFIG.subida)
+    for (const h of this.hexes) {
+      // La distancia se mide al borde aproximado: un hexágono grande reacciona aunque el cursor esté lejos de su centro.
+      const d = Math.max(0, Math.hypot(h.cx - this.foco.x, h.cy - this.foco.y) - h.r * 0.6)
+      const influencia = 1 - suave(d / CONFIG.radioInfluencia)
+      h.energia = influencia > h.energia ? h.energia + (influencia - h.energia) * sube : h.energia * baja
+      if (h.energia < 0.002) h.energia = 0
+      // El punteado corre en proporción a la energía.
+      h.corrido += h.energia * CONFIG.velocidadPunteado * dt
+    }
+
+    // ── Los más cercanos al punto se rellenan apenas ──
+    for (const h of this.hexes) h.cerca = false
+    if (CONFIG.relleno.cantidad > 0) {
+      const cercanos = this.hexes
+        .filter((h) => h.energia > 0.25)
+        .sort((a, b) => Math.hypot(a.cx - this.foco.x, a.cy - this.foco.y) - Math.hypot(b.cx - this.foco.x, b.cy - this.foco.y))
+        .slice(0, CONFIG.relleno.cantidad)
+      for (const h of cercanos) h.cerca = true
+    }
+  }
+
+  /** Para prefers-reduced-motion: deja la construcción terminada, sin animar. */
+  construirEstatico() {
+    this.reducido = true
+    let sinCambios = 0
+    for (let i = 0; i < 600 && sinCambios < 20; i++) {
+      const antes = this.hexes.length
+      this.update(0.05)
+      sinCambios = this.hexes.length === antes ? sinCambios + 1 : 0
+    }
+    for (const h of this.hexes) {
+      h.p = h.n
+      h.built = true
+      h.energia = 0
+    }
+  }
+
+  private colorOf(h: Hex) {
+    return h.marca ? this.colores.marca : this.colores.ink
+  }
+
+  /** Dibuja el estado actual. El contexto ya tiene que estar escalado por el DPR. */
+  draw(ctx: CanvasRenderingContext2D) {
+    const { W, H } = this
+    const dpr = ctx.getTransform().a || 1
+    ctx.clearRect(0, 0, W, H)
+    ctx.lineWidth = dpr <= 1.01 ? CONFIG.grosorDpr1 : CONFIG.grosor
+    ctx.lineJoin = 'round'
+
+    const { TEXT_ZONE_HEIGHT: altoZona, desde, opacidadMaxima: topeZona } = CONFIG.textZone
+    for (const h of this.hexes) {
+      // Solo lo que se ve (con un hexágono de margen).
+      if (h.cx + 2 * h.r < 0 || h.cx - 2 * h.r > W || h.cy + 2 * h.r < 0 || h.cy - 2 * h.r > H) continue
+      const e = h.energia
+      const respiro = this.reducido ? 0 : CONFIG.respiro.amplitud * Math.sin((this.now / h.periodo) * Math.PI * 2 + h.fase)
+      let alfa = h.reposo + respiro + (CONFIG.opacidadMaxima - h.reposo) * e
+      // En la franja del texto la grilla no pasa de un tope, para que el texto se lea.
+      const enZona = desde === 'arriba' ? h.cy < H * altoZona : h.cy > H * (1 - altoZona)
+      if (enZona) alfa = Math.min(alfa, topeZona)
+      if (alfa <= 0.003) continue
+
+      const color = this.colorOf(h)
+      const estilo = CONFIG.estilos[h.estilo]
+      const esc = 1 + CONFIG.escalaMaxima * e
+      const px = (p: Pt): Pt => [h.cx + (p[0] - h.cx) * esc, h.cy + (p[1] - h.cy) * esc]
+
+      ctx.strokeStyle = color
+      ctx.lineCap = estilo.redondo ? 'round' : 'butt'
+      ctx.setLineDash(estilo.guion)
+      ctx.lineDashOffset = -h.corrido
+
+      // El contorno: las aristas que lleva dibujadas (en la entrada, a medias).
+      ctx.globalAlpha = alfa
+      ctx.beginPath()
+      for (let i = 0; i < h.edges.length; i++) {
+        const f = clamp(h.p - i, 0, 1)
+        if (f <= 0) break
+        const a = px(h.edges[i].a)
+        const b = px(h.edges[i].b)
+        ctx.moveTo(a[0], a[1])
+        ctx.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+      }
+      ctx.stroke()
+
+      // La cruz del centro: fija en algunos, y en el resto aparece con la energía.
+      const visibleCruz = h.cruz ? 1 : suave(e * 1.4)
+      if (visibleCruz > 0.01 && h.built) {
+        const brazo = CONFIG.brazoCruz * h.r * esc
+        ctx.globalAlpha = alfa * visibleCruz
+        ctx.beginPath()
+        ctx.moveTo(h.cx - brazo, h.cy)
+        ctx.lineTo(h.cx + brazo, h.cy)
+        ctx.moveTo(h.cx, h.cy - brazo)
+        ctx.lineTo(h.cx, h.cy + brazo)
+        ctx.stroke()
+      }
+
+      // Un relleno casi invisible en los más cercanos al punto.
+      if (h.cerca && h.built && CONFIG.relleno.opacidad > 0) {
+        ctx.globalAlpha = CONFIG.relleno.opacidad * e
+        ctx.fillStyle = color
+        ctx.beginPath()
+        h.pts.forEach((p, i) => {
+          const q = px(p)
+          if (i === 0) ctx.moveTo(q[0], q[1])
+          else ctx.lineTo(q[0], q[1])
+        })
+        ctx.closePath()
+        ctx.fill()
+      }
+    }
+    ctx.globalAlpha = 1
+    ctx.setLineDash([])
+    ctx.lineCap = 'butt'
+  }
+}

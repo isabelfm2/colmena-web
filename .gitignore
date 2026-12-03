@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Variables de entorno y claves (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cachés de Vite y de herramientas
+.vite
+.cache
+*.tsbuildinfo
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Archivos pesados que no van al repo (originales de modelado, renders sin comprimir, zips)
+*.3dm
+*.3dm.rhl
+*.blend
+*.zip
+*.rar
+*.psd

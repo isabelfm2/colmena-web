@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colmena · construcción</title>
+<style>
+:root{--bg:#FFFFFF;--ink:#1A1818}
+body.dark{--bg:#1A1818;--ink:#F4F2EE}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;cursor:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hero{position:fixed;left:6vw;bottom:12vh;color:var(--ink);pointer-events:none;max-width:62vw}
+.hero h1{font-weight:500;font-size:clamp(36px,6vw,92px);line-height:1;margin:0 0 16px}
+.hero p{font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:18px;margin:0}
+.hero.off{display:none}
+.ctl{position:fixed;right:16px;top:16px;display:flex;gap:8px;z-index:2;cursor:default}
+.ctl button{font:12px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:8px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hero" id="hero">
+  <h1>[placeholder] Una frase<br>que explique Colmena</h1>
+  <p>[placeholder] Dos líneas que amplíen la frase de arriba.</p>
+</div>
+<div class="ctl">
+  <button id="bTheme">Claro / Oscuro</button>
+  <button id="bText">Texto</button>
+  <button id="bReset">Reiniciar</button>
+</div>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MEM_LIGHT = ['#0F4C5C', '#A83A22', '#5B2A55'];   // cívico-política, migratoria, artística
+const MEM_DARK  = ['#8FC9D6', '#F6C9AE', '#D9A8D2'];
+const SIZES = [0.5, 0.8, 1.2, 1.8, 2.8], WGT = [3, 4, 3, 2, 1];
+const TDIRS = [30, 90, 150, 210, 270, 330];            // direcciones de las aristas de un hexágono "pointy"
+const D2R = Math.PI / 180;
+// hexágonos "pointy": las normales de sus lados están a 0°, 60° y 120°; apotema = r·cos30°
+const AX = [0, 60, 120].map(a => [Math.cos(a * D2R), Math.sin(a * D2R)]);
+const AP = Math.cos(30 * D2R);
+// ¿se superponen los interiores? (se permite tocarse por vértice o por lado)
+function hexOverlap(cx, cy, r, h) {
+  for (const [nx, ny] of AX) if (Math.abs((h.cx - cx) * nx + (h.cy - cy) * ny) >= AP * (r + h.r) - 0.6) return false;
+  return true;
+}
+// ¿el punto cae dentro del hexágono (con margen m hacia adentro)?
+function inHex(px, py, h, m) {
+  for (const [nx, ny] of AX) if (Math.abs((px - h.cx) * nx + (py - h.cy) * ny) >= AP * h.r - m) return false;
+  return true;
+}
+
+let W, H, dpr, U, ink, dark = false;
+let hexes = [], verts = [], tends = [], now = 0, colorN = 0;
+let mouse = { x: -999, y: -999, inside: false, lx: -999, ly: -999 };
+let autoAcc = 0, userAcc = 0, MAX = 36;
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function pickSize() {
+  let t = Math.random() * WGT.reduce((a, b) => a + b), i = 0;
+  while (t > WGT[i]) { t -= WGT[i]; i++; }
+  return SIZES[i] * U;
+}
+const nearestSize = r => SIZES.map(s => s * U).reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a);
+function readInk() { ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(); }
+
+function build() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  U = Math.max(34, Math.min(W, H) / 17);
+  MAX = clamp(Math.round(W * H / (U * U * 26)), 22, 44);
+  hexes = []; verts = []; tends = []; now = 0; autoAcc = 0; userAcc = 0;
+  makeHex(W * 0.68, H * 0.42, 2.2 * U, Math.floor(Math.random() * 6), null, null);
+}
+
+function coincident(e, ex) {
+  const mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
+  for (const h of hexes) {
+    if (Math.hypot(h.cx - mx, h.cy - my) > h.r + 2) continue;
+    for (const f of h.edges) {
+      const d1 = Math.hypot(f.a[0] - e.a[0], f.a[1] - e.a[1]) + Math.hypot(f.b[0] - e.b[0], f.b[1] - e.b[1]);
+      const d2 = Math.hypot(f.a[0] - e.b[0], f.a[1] - e.b[1]) + Math.hypot(f.b[0] - e.a[0], f.b[1] - e.a[1]);
+      if (d1 < 3 || d2 < 3) return true;
+    }
+  }
+  return false;
+}
+
+function makeHex(cx, cy, r, j, ci, parentVert) {
+  const pts = [];
+  for (let k = 0; k < 6; k++) { const a = (60 * k - 90) * D2R; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  let edges = [];
+  for (let i = 0; i < 6; i++) { const a = (j + i) % 6, b = (j + i + 1) % 6; edges.push({ a: pts[a], b: pts[b], ia: a, ib: b }); }
+  // algunos hexágonos quedan abiertos, como en los paneles
+  const omit = Math.random() < (ci === null ? 0.4 : 0.3) ? (Math.random() < 0.5 ? 1 : 2) : 0;
+  edges = edges.slice(0, 6 - omit).filter(e => !coincident(e));
+  if (!edges.length) return null;
+  const h = { cx, cy, r, pts, edges, p: 0, n: edges.length, ci, born: now, state: 1, built: false, j };
+  hexes.push(h);
+  if (parentVert) parentVert.uses++;
+  return h;
+}
+
+function addVerts(h) {
+  const seen = new Set();
+  for (const e of h.edges) for (const [pt, idx] of [[e.a, e.ia], [e.b, e.ib]]) {
+    if (seen.has(idx)) continue; seen.add(idx);
+    verts.push({ x: pt[0], y: pt[1], hex: h, uses: idx === h.j && h.parentLink ? 1 : 0, ang: Math.atan2(pt[1] - h.cy, pt[0] - h.cx) });
+  }
+}
+
+// intenta colgar un hexágono nuevo de un vértice, creciendo hacia 'target' (radianes)
+function attach(v, target, r, ci) {
+  const order = [];
+  for (let j = 0; j < 6; j++) {
+    const aj = (60 * j - 90) * D2R;
+    const cx = v.x - r * Math.cos(aj), cy = v.y - r * Math.sin(aj);
+    let da = Math.atan2(cy - v.y, cx - v.x) - target;
+    da = Math.abs(Math.atan2(Math.sin(da), Math.cos(da)));
+    order.push({ j, cx, cy, da });
+  }
+  order.sort((a, b) => a.da - b.da);
+  for (const o of order) {
+    if (o.cx < -r * 0.5 || o.cx > W + r * 0.5 || o.cy < -r * 0.5 || o.cy > H + r * 0.5) continue;
+    if (o.da > 100 * D2R) continue;
+    if (hexes.some(h => hexOverlap(o.cx, o.cy, r, h))) continue;
+    if (tendrilsCross(o.cx, o.cy, r)) continue;
+    const h = makeHex(o.cx, o.cy, r, o.j, ci, v);
+    if (h) { h.parentLink = true; return h; }
+  }
+  return null;
+}
+
+// ¿algún hilo punteado ya existente atraviesa el interior de un hexágono nuevo?
+function tendrilsCross(cx, cy, r) {
+  const box = { cx, cy, r };
+  for (const t of tends) for (let s = 4; s <= t.len; s += 6) if (inHex(t.x + t.dx * s, t.y + t.dy * s, box, 2)) return true;
+  return false;
+}
+
+function addTendril(h) {
+  const idx = h.pts.map((p, k) => k).filter(k => h.edges.some(e => e.ia === k || e.ib === k));
+  if (!idx.length) return;
+  for (let tries = 0; tries < 6; tries++) {
+    const k = idx[Math.floor(Math.random() * idx.length)];
+    const vx = h.pts[k][0], vy = h.pts[k][1];
+    const out = Math.atan2(vy - h.cy, vx - h.cx) / D2R;
+    // solo direcciones que salen del hexágono (nunca hacia su interior)
+    const cand = TDIRS.filter(d => Math.abs(((d - out + 540) % 360) - 180) <= 60);
+    if (!cand.length) continue;
+    const d = cand[Math.floor(Math.random() * cand.length)];
+    const dx = Math.cos(d * D2R), dy = Math.sin(d * D2R);
+    let len = rnd(1.0, 3.4) * U;
+    // se corta antes de entrar en cualquier otro hexágono
+    for (let s = 4; s <= len; s += 4) {
+      const px = vx + dx * s, py = vy + dy * s;
+      if (hexes.some(o => inHex(px, py, o, 2))) { len = s - 4; break; }
+    }
+    if (len < 0.8 * U) continue;
+    tends.push({ x: vx, y: vy, dx, dy, len, p: 0, hex: h });
+    return;
+  }
+}
+
+function retract(h) {
+  h.state = -1;
+  verts = verts.filter(v => v.hex !== h);
+}
+
+function spawnAuto() {
+  const pool = verts.filter(v => v.uses < 2 && v.hex.state === 1 && v.x > -U && v.x < W + U && v.y > -U && v.y < H + U);
+  if (!pool.length) return;
+  const v = pool[Math.floor(Math.random() * pool.length)];
+  const out = v.ang + rnd(-0.7, 0.7);
+  attach(v, out, pickSize(), null);
+}
+
+function spawnUser() {
+  const dx = mouse.x - mouse.lx, dy = mouse.y - mouse.ly;
+  if (Math.hypot(dx, dy) < 14) return;
+  mouse.lx = mouse.x; mouse.ly = mouse.y;
+  if (hexes.filter(h => h.state === 1 && !h.built).length > 4) return;
+  let best = null, bd = 1e9;
+  for (const v of verts) {
+    if (v.uses >= 3 || v.hex.state !== 1) continue;
+    const d = Math.hypot(v.x - mouse.x, v.y - mouse.y);
+    if (d < bd) { bd = d; best = v; }
+  }
+  const ci = colorN % 3;
+  if (best && bd < U * 5.5) {
+    const target = Math.atan2(mouse.y - best.y, mouse.x - best.x);
+    let r = nearestSize(clamp(bd * 0.55, 0.5 * U, 2.2 * U));
+    for (let t = 0; t < 3; t++) {
+      const h = attach(best, target, r, ci);
+      if (h) { h.user = true; colorN++; if (Math.random() < 0.35) h.wantTend = true; return; }
+      r = nearestSize(r * 0.6);
+    }
+  } else {
+    // zona vacía: nace una construcción nueva donde está el cursor
+    const r = nearestSize(rnd(0.5, 1.4) * U);
+    if (hexes.some(h => hexOverlap(mouse.x, mouse.y, r, h)) || tendrilsCross(mouse.x, mouse.y, r)) return;
+    const h = makeHex(mouse.x, mouse.y, r, Math.floor(Math.random() * 6), ci, null);
+    if (h) { h.user = true; colorN++; h.wantTend = Math.random() < 0.5; }
+  }
+}
+
+addEventListener('pointermove', ev => { mouse.x = ev.clientX; mouse.y = ev.clientY; mouse.inside = true; if (mouse.lx < -900) { mouse.lx = mouse.x; mouse.ly = mouse.y; } });
+document.documentElement.addEventListener('pointerleave', () => { mouse.inside = false; });
+addEventListener('resize', build);
+
+function update(dt) {
+  now += dt;
+  const SPD = REDUCED ? 9999 : 260;
+  for (const h of hexes) {
+    if (h.state === 1 && !h.built) {
+      h.p = Math.min(h.n, h.p + dt * SPD / h.r);
+      if (h.p >= h.n) { h.built = true; addVerts(h); if (h.wantTend || (!h.user && Math.random() < 0.35)) addTendril(h); }
+    } else if (h.state === -1) {
+      h.p -= dt * SPD * 2 / h.r;
+    }
+    if (h.state === 1 && h.user && now - h.born > 16) retract(h);
+  }
+  for (const t of tends) {
+    if (t.hex.state === 1 && t.hex.built) t.p = Math.min(1, t.p + dt * 220 / t.len);
+    else if (t.hex.state === -1) t.p = Math.max(0, t.p - dt * 440 / t.len);
+  }
+  hexes = hexes.filter(h => h.state !== -1 || h.p > 0);
+  tends = tends.filter(t => t.p > 0 || t.hex.state !== -1);
+  tends = tends.filter(t => hexes.includes(t.hex));
+
+  const active = hexes.filter(h => h.state === 1);
+  if (active.length > MAX) {
+    const pool = active.filter(h => !h.user).length > MAX * 0.4 ? active.filter(h => !h.user) : active;
+    const old = pool.sort((a, b) => a.born - b.born)[0]; if (old) retract(old);
+  }
+  autoAcc += dt;
+  const every = active.length < MAX * 0.7 ? 0.7 : 2.2;
+  if (!REDUCED && autoAcc > every && active.filter(h => !h.built).length < 2) { autoAcc = 0; spawnAuto(); }
+  if (REDUCED) { while (hexes.filter(h => h.state === 1).length < MAX * 0.6) { const n = hexes.length; spawnAuto(); if (hexes.length === n) break; } }
+  userAcc += dt;
+  if (!REDUCED && mouse.inside && userAcc > 0.09) { userAcc = 0; spawnUser(); }
+}
+
+function colorOf(h) { return h.ci === null ? ink : (dark ? MEM_DARK : MEM_LIGHT)[h.ci]; }
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  const dots = new Map(), cross = new Map();
+  const P = (m, c) => { if (!m.has(c)) m.set(c, new Path2D()); return m.get(c); };
+  for (const h of hexes) {
+    const c = colorOf(h), d = P(dots, c), x = P(cross, c);
+    for (let i = 0; i < h.edges.length; i++) {
+      const f = clamp(h.p - i, 0, 1); if (f <= 0) break;
+      const e = h.edges[i];
+      d.moveTo(e.a[0], e.a[1]); d.lineTo(e.a[0] + (e.b[0] - e.a[0]) * f, e.a[1] + (e.b[1] - e.a[1]) * f);
+      const s = 5 * Math.min(1, f * 3);
+      x.moveTo(e.a[0] - s, e.a[1]); x.lineTo(e.a[0] + s, e.a[1]); x.moveTo(e.a[0], e.a[1] - s); x.lineTo(e.a[0], e.a[1] + s);
+      if (f >= 1) { x.moveTo(e.b[0] - 5, e.b[1]); x.lineTo(e.b[0] + 5, e.b[1]); x.moveTo(e.b[0], e.b[1] - 5); x.lineTo(e.b[0], e.b[1] + 5); }
+    }
+  }
+  for (const t of tends) {
+    const c = colorOf(t.hex), d = P(dots, c), x = P(cross, c);
+    const L = t.len * t.p;
+    d.moveTo(t.x, t.y); d.lineTo(t.x + t.dx * L, t.y + t.dy * L);
+    if (t.p >= 1) { const ex = t.x + t.dx * t.len, ey = t.y + t.dy * t.len; x.moveTo(ex - 5, ey); x.lineTo(ex + 5, ey); x.moveTo(ex, ey - 5); x.lineTo(ex, ey + 5); }
+  }
+  ctx.lineCap = 'round';
+  for (const [c, p] of dots) { ctx.strokeStyle = c; ctx.lineWidth = c === ink ? 1.7 : 2.2; ctx.setLineDash([0.1, 6.5]); ctx.stroke(p); }
+  ctx.setLineDash([]); ctx.lineCap = 'butt';
+  for (const [c, p] of cross) { ctx.strokeStyle = c; ctx.lineWidth = 1.3; ctx.stroke(p); }
+  // guía del cursor: hilo punteado hasta el vértice más cercano + crucecita
+  if (mouse.inside) {
+    let best = null, bd = 1e9;
+    for (const v of verts) { if (v.hex.state !== 1) continue; const d = Math.hypot(v.x - mouse.x, v.y - mouse.y); if (d < bd) { bd = d; best = v; } }
+    ctx.strokeStyle = ink;
+    if (best && bd < U * 5.5) {
+      ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.setLineDash([0.1, 5]);
+      ctx.beginPath(); ctx.moveTo(best.x, best.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
+    }
+    ctx.lineWidth = 1.3; ctx.beginPath();
+    ctx.moveTo(mouse.x - 7, mouse.y); ctx.lineTo(mouse.x + 7, mouse.y); ctx.moveTo(mouse.x, mouse.y - 7); ctx.lineTo(mouse.x, mouse.y + 7); ctx.stroke();
+  }
+}
+
+let last = performance.now();
+function loop(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+
+document.getElementById('bTheme').onclick = () => { dark = !dark; document.body.classList.toggle('dark', dark); readInk(); };
+document.getElementById('bText').onclick = () => document.getElementById('hero').classList.toggle('off');
+document.getElementById('bReset').onclick = () => build();
+
+readInk(); build(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

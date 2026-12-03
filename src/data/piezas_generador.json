@@ -1,0 +1,50 @@
+[
+  {
+    "id": "nexos",
+    "nombre": "Nexos",
+    "funcion": "[placeholder] Unen los módulos entre sí y dan la estructura.",
+    "cantidad": { "por": "modulos", "factor": 6 }
+  },
+  {
+    "id": "paneles",
+    "nombre": "Paneles",
+    "funcion": "[placeholder] Cierran cada módulo y soportan el contenido.",
+    "cantidad": { "por": "modulos", "factor": 3 }
+  },
+  {
+    "id": "panel-sonido",
+    "nombre": "Panel de sonido",
+    "funcion": "[placeholder] Reproducen las voces y los registros sonoros.",
+    "cantidad": { "por": "sonido", "factor": 1 }
+  },
+  {
+    "id": "base",
+    "nombre": "Base",
+    "funcion": "[placeholder] Apoya cada módulo en el piso.",
+    "cantidad": { "por": "modulos", "factor": 1 }
+  },
+  {
+    "id": "luz",
+    "nombre": "Luz",
+    "funcion": "[placeholder] Ilumina cada módulo.",
+    "cantidad": { "por": "modulos", "factor": 1 }
+  },
+  {
+    "id": "telas",
+    "nombre": "Telas",
+    "funcion": "[placeholder] Delimitan y suavizan los recorridos.",
+    "cantidad": { "por": "m2", "factor": 0.025 }
+  },
+  {
+    "id": "muro-radios",
+    "nombre": "Muro de radios",
+    "funcion": "[placeholder] Un muro de radios que cuentan la memoria.",
+    "cantidad": { "por": "fija", "factor": 1 }
+  },
+  {
+    "id": "proyeccion",
+    "nombre": "Proyección",
+    "funcion": "[placeholder] Pantalla de proyección en la zona de recibir.",
+    "cantidad": { "por": "fija", "factor": 1 }
+  }
+]

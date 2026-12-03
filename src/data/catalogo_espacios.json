@@ -1,0 +1,1406 @@
+{
+  "version": "2026-11-30",
+  "fuente": "casos_activaciones.xlsx / hoja Catálogo de espacios",
+  "nota": "Los \"Sin dato confiable\" del Excel figuran como null.",
+  "espacios": [
+    {
+      "id": "centro-cultural-recoleta",
+      "nombre": "Centro Cultural Recoleta",
+      "cantidad_salas": 3,
+      "salas": [
+        {
+          "id": "centro-cultural-recoleta-sala-cronopios",
+          "nombre": "Sala cronopios",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "Hasta 4,25 m",
+            "capacidad_personas": 450,
+            "superficie": "≈750–800 m²",
+            "metros_lineales_pared_util": "Aprox. 75–90 m"
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots de iluminación museográfica"
+          },
+          "audiovisual": {
+            "proyectores_propios": "4–8 temporales",
+            "superficies_para_proyectar": "Sí, grandes paredes y tabiques blancos",
+            "pantallas_monitores": "4–10",
+            "equipos_sonido": "Sistema distribuido / múltiples puntos",
+            "aislamiento_acustico": "Medio-alto"
+          },
+          "tecnico": {
+            "electricidad_tomas": "≈12–20+ tomas",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Muchos rieles/puntos de iluminación, distribuidos en techo",
+            "carga_max_colgar": "≈50–100 kg/punto (orden de magnitud)"
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización; admite tabiques y revestimientos temporales",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí, gran capacidad (paneles, cápsulas, tabiques)"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, estudiantes, público general, turistas, artistas",
+            "accesibilidad": "Rampas y accesos adaptados en la mayoría de los espacios (aprox., fuente no oficial)",
+            "circulacion": "Libre y completamente configurable",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Bueno, apto para piezas grandes",
+            "tiempos_montaje": "≈3–7 días",
+            "deposito": "Compartido (no confirmado)",
+            "horarios_apertura": "Martes a viernes 12–21 h; sábados, domingos y feriados 11–21 h",
+            "costo_condiciones_uso": "Programación institucional / convocatorias / convenio / alquiler según proyecto"
+          },
+          "contexto": {
+            "tipo_espacial": "Gran sala museográfica configurable",
+            "planos_fuente_datos": "Sin plano encontrado. Fuente (accesibilidad): https://indiehoy.com/?p=33774",
+            "vinculo_memoria": "Edificio patrimonial, sin temática memorial específica.",
+            "que_aporta": "Es ideal para una propuesta donde el visitante tenga que recorrer, descubrir, entrar y salir de diferentes núcleos."
+          }
+        },
+        {
+          "id": "centro-cultural-recoleta-sala-4",
+          "nombre": "Sala 4",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈3,5–4 m",
+            "capacidad_personas": 100,
+            "superficie": "≈100–140 m²",
+            "metros_lineales_pared_util": "Aprox. 30–40 m"
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots de iluminación museográfica"
+          },
+          "audiovisual": {
+            "proyectores_propios": "1–3",
+            "superficies_para_proyectar": "Sí",
+            "pantallas_monitores": "2–4",
+            "equipos_sonido": "Estéreo o 2–4 puntos",
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": "≈6–10+ tomas",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Riel perimetral / técnico",
+            "carga_max_colgar": "20–50 kg/punto"
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes/adultos, estudiantes, público de arte",
+            "accesibilidad": "Rampas y accesos adaptados en la mayoría de los espacios (aprox., fuente no oficial)",
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Medio",
+            "tiempos_montaje": "≈2–4 días",
+            "deposito": "Compartido (no confirmado)",
+            "horarios_apertura": "Martes a viernes 12–21 h; sábados, domingos y feriados 11–21 h",
+            "costo_condiciones_uso": "Programación institucional / convocatorias / convenio / alquiler según proyecto"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería museográfica",
+            "planos_fuente_datos": "Sin plano encontrado. Fuente (accesibilidad): https://indiehoy.com/?p=33774",
+            "vinculo_memoria": "Edificio patrimonial, sin temática memorial específica.",
+            "que_aporta": "Es ideal para una propuesta donde el visitante tenga que recorrer, descubrir, entrar y salir de diferentes núcleos."
+          }
+        },
+        {
+          "id": "centro-cultural-recoleta-sala-3",
+          "nombre": "Sala 3",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈3,5–4 m",
+            "capacidad_personas": 120,
+            "superficie": "≈120–180 m²",
+            "metros_lineales_pared_util": "Aprox. 30–45 m"
+          },
+          "luz": {
+            "luz_natural": "Media",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Spots / iluminación de exposición"
+          },
+          "audiovisual": {
+            "proyectores_propios": "1–3",
+            "superficies_para_proyectar": "Sí",
+            "pantallas_monitores": "2–5",
+            "equipos_sonido": "2–4 puntos",
+            "aislamiento_acustico": "Medio-bajo"
+          },
+          "tecnico": {
+            "electricidad_tomas": "≈6–10+ tomas",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles o spots distribuidos",
+            "carga_max_colgar": "20–50 kg/punto"
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Público general, jóvenes, estudiantes, familias",
+            "accesibilidad": "Rampas y accesos adaptados en la mayoría de los espacios (aprox., fuente no oficial)",
+            "circulacion": "Libre, articulable con Sala 2",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Medio",
+            "tiempos_montaje": "≈2–4 días",
+            "deposito": "No confirmado",
+            "horarios_apertura": "Martes a viernes 12–21 h; sábados, domingos y feriados 11–21 h",
+            "costo_condiciones_uso": "Programación institucional / convocatorias / convenio / alquiler según proyecto"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala expositiva abierta",
+            "planos_fuente_datos": "Sin plano encontrado. Fuente (accesibilidad): https://indiehoy.com/?p=33774",
+            "vinculo_memoria": "Edificio patrimonial, sin temática memorial específica.",
+            "que_aporta": "Es ideal para una propuesta donde el visitante tenga que recorrer, descubrir, entrar y salir de diferentes núcleos."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciudad-cultural-konex",
+      "nombre": "Ciudad Cultural Konex",
+      "cantidad_salas": 4,
+      "salas": [
+        {
+          "id": "ciudad-cultural-konex-sala-de-las-columnas",
+          "nombre": "Sala de las Columnas",
+          "espacio_fisico": {
+            "interior_exterior": "Semicubierto",
+            "altura": null,
+            "capacidad_personas": 1800,
+            "superficie": "800 m²",
+            "metros_lineales_pared_util": null
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": "No (semicubierta, aprox.)",
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": null,
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": null,
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": null
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, familias, público de música y espectáculos",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Semilibre (aprox.)",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Lunes a lunes 19–22 h",
+            "costo_condiciones_uso": "Todos los espacios se alquilan, sin tarifas publicadas. Se pide por formulario (fechas, asistentes, dinámica y requerimientos técnicos)"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala semilibre, orientada a música, fiestas y performance",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=2 | https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=3 | https://perfil.com/comercial/ciudad-cultural-konex-cumple-20-anos-las-claves-de-su-modelo-de-gestion-sostenible-aQarP2d44ebW",
+            "vinculo_memoria": "Edificio patrimonial. Ex fábrica y depósito de aceites hasta 1992.",
+            "que_aporta": "Experiencia colectiva, cultura popular. Muy bueno para proyectos en los que la memoria se activa a través del encuentro y no de una exposición tradicional."
+          }
+        },
+        {
+          "id": "ciudad-cultural-konex-sala-galeria",
+          "nombre": "Sala Galería",
+          "espacio_fisico": {
+            "interior_exterior": "Interior (aprox.)",
+            "altura": null,
+            "capacidad_personas": null,
+            "superficie": "405 m²",
+            "metros_lineales_pared_util": "Aprox. 55–65 m"
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": null,
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": null,
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": "Sí",
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": null
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, familias, público de música y espectáculos",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Libre, sin escenario",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Lunes a lunes 19–22 h",
+            "costo_condiciones_uso": "Todos los espacios se alquilan, sin tarifas publicadas. Se pide por formulario (fechas, asistentes, dinámica y requerimientos técnicos)"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala semilibre, apta para exposiciones y artes visuales",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=2 | https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=3 | https://perfil.com/comercial/ciudad-cultural-konex-cumple-20-anos-las-claves-de-su-modelo-de-gestion-sostenible-aQarP2d44ebW",
+            "vinculo_memoria": "Edificio patrimonial. Ex fábrica y depósito de aceites hasta 1992.",
+            "que_aporta": "Experiencia colectiva, cultura popular. Muy bueno para proyectos en los que la memoria se activa a través del encuentro y no de una exposición tradicional."
+          }
+        },
+        {
+          "id": "ciudad-cultural-konex-antesala",
+          "nombre": "Antesala",
+          "espacio_fisico": {
+            "interior_exterior": "Interior (aprox.)",
+            "altura": null,
+            "capacidad_personas": null,
+            "superficie": "350 m²",
+            "metros_lineales_pared_util": "Aprox. 50–60 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "No",
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": null,
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": null,
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": null
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, familias, público de música y espectáculos",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Libre, sin escenario",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Lunes a lunes 19–22 h",
+            "costo_condiciones_uso": "Todos los espacios se alquilan, sin tarifas publicadas. Se pide por formulario (fechas, asistentes, dinámica y requerimientos técnicos)"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala libre, funciona como espacio de transición",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=2 | https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=3 | https://perfil.com/comercial/ciudad-cultural-konex-cumple-20-anos-las-claves-de-su-modelo-de-gestion-sostenible-aQarP2d44ebW",
+            "vinculo_memoria": "Edificio patrimonial. Ex fábrica y depósito de aceites hasta 1992.",
+            "que_aporta": "Experiencia colectiva, cultura popular. Muy bueno para proyectos en los que la memoria se activa a través del encuentro y no de una exposición tradicional."
+          }
+        },
+        {
+          "id": "ciudad-cultural-konex-patio",
+          "nombre": "Patio",
+          "espacio_fisico": {
+            "interior_exterior": "Exterior",
+            "altura": "No aplica (espacio al aire libre)",
+            "capacidad_personas": 2380,
+            "superficie": "1100 m²",
+            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "No",
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": null,
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "No",
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": "Sí, se monta escenario según el espectáculo"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, familias, público de música y espectáculos",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Libre, al aire libre",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Lunes a lunes 19–22 h",
+            "costo_condiciones_uso": "Todos los espacios se alquilan, sin tarifas publicadas. Se pide por formulario (fechas, asistentes, dinámica y requerimientos técnicos)"
+          },
+          "contexto": {
+            "tipo_espacial": "Exterior descubierto, pensado para shows",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=2 | https://turismo.buenosaires.gob.ar/es/otros-establecimientos/ciudad-cultural-konex?page=3 | https://perfil.com/comercial/ciudad-cultural-konex-cumple-20-anos-las-claves-de-su-modelo-de-gestion-sostenible-aQarP2d44ebW",
+            "vinculo_memoria": "Edificio patrimonial. Ex fábrica y depósito de aceites hasta 1992.",
+            "que_aporta": "Experiencia colectiva, cultura popular. Muy bueno para proyectos en los que la memoria se activa a través del encuentro y no de una exposición tradicional."
+          }
+        }
+      ]
+    },
+    {
+      "id": "palacio-libertad",
+      "nombre": "Palacio Libertad",
+      "cantidad_salas": 3,
+      "salas": [
+        {
+          "id": "palacio-libertad-205",
+          "nombre": "205",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 100,
+            "superficie": "≈120–180 m²",
+            "metros_lineales_pared_util": "Aprox. 30–45 m"
+          },
+          "luz": {
+            "luz_natural": "No",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Iluminación museográfica / spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–2 temporales (no fijos)",
+            "superficies_para_proyectar": "Paredes / panelería",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": "≈6–10+ tomas",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos de techo, aptos para luminarias y piezas livianas",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización, reversible",
+            "piso": "Sí, con autorización, reversible",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "General, estudiantes, jóvenes, turistas",
+            "accesibilidad": "Sí",
+            "circulacion": "Libre / adaptable",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "2–4 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 14–20 h (Artes Visuales, actualmente)",
+            "costo_condiciones_uso": "Programación institucional / convenio / aprobación"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería museográfica",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Alto valor patrimonial del antiguo Palacio de Correos.",
+            "que_aporta": "Es ideal para una experiencia que tenga varios momentos y pueda distribuirse en distintos niveles."
+          }
+        },
+        {
+          "id": "palacio-libertad-206",
+          "nombre": "206",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 100,
+            "superficie": "≈120–180 m²",
+            "metros_lineales_pared_util": "Aprox. 30–45 m"
+          },
+          "luz": {
+            "luz_natural": "No",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Iluminación museográfica / spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–2 temporales (no fijos)",
+            "superficies_para_proyectar": "Paredes / panelería",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": "≈6–10+ tomas",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos + algunos puntos estructurales",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización, reversible",
+            "piso": "Sí, con autorización, reversible",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "General, estudiantes, jóvenes, turistas",
+            "accesibilidad": "Sí",
+            "circulacion": "Libre / adaptable",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "2–4 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 14–20 h (Artes Visuales, actualmente)",
+            "costo_condiciones_uso": "Programación institucional / convenio / aprobación"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería museográfica",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Alto valor patrimonial del antiguo Palacio de Correos.",
+            "que_aporta": "Es ideal para una experiencia que tenga varios momentos y pueda distribuirse en distintos niveles."
+          }
+        },
+        {
+          "id": "palacio-libertad-sala-inmersiva",
+          "nombre": "Sala Inmersiva",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "6 m",
+            "capacidad_personas": 100,
+            "superficie": "200 m²",
+            "metros_lineales_pared_util": "Aprox. 40–45 m (todo el perímetro es superficie de proyección)"
+          },
+          "luz": {
+            "luz_natural": "No",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Iluminación técnica integrada al sistema audiovisual"
+          },
+          "audiovisual": {
+            "proyectores_propios": 14,
+            "superficies_para_proyectar": "Paredes, entorno completo",
+            "pantallas_monitores": "No son necesarios; espacio diseñado para proyección envolvente",
+            "equipos_sonido": "24 parlantes + espacialización sonora",
+            "aislamiento_acustico": "Alto: revestimiento acústico específicamente diseñado"
+          },
+          "tecnico": {
+            "electricidad_tomas": "Alta disponibilidad técnica",
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "No",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "No",
+            "piso": "No",
+            "armar_estructuras": "Debe convivir con las proyecciones"
+          },
+          "publico": {
+            "publico_habitual": "General, jóvenes, estudiantes, público de arte y tecnología",
+            "accesibilidad": "Sí",
+            "circulacion": "En círculo (a confirmar)",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "3–7 días (más si hay contenido audiovisual específico)",
+            "deposito": null,
+            "horarios_apertura": "Según programación de Arte y Tecnología",
+            "costo_condiciones_uso": "Programación institucional y coordinación técnica específica"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala audiovisual inmersiva",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Alto valor patrimonial del antiguo Palacio de Correos.",
+            "que_aporta": "Es ideal para una experiencia que tenga varios momentos y pueda distribuirse en distintos niveles."
+          }
+        }
+      ]
+    },
+    {
+      "id": "usina-del-arte",
+      "nombre": "Usina del Arte",
+      "cantidad_salas": 4,
+      "salas": [
+        {
+          "id": "usina-del-arte-patio-central",
+          "nombre": "Patio Central",
+          "espacio_fisico": {
+            "interior_exterior": "Exterior",
+            "altura": "No aplica (espacio al aire libre)",
+            "capacidad_personas": 215,
+            "superficie": "435 m²",
+            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "No",
+            "iluminacion_instalada": "Iluminación arquitectónica o de fachada"
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Paredes de ladrillo",
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Bajo"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": "No",
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "No",
+            "piso": "No",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Público general, jóvenes, estudiantes, familias",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Espacio de paso",
+            "escuelas_visitas_guiadas": "Sí, visitas guiadas al edificio (\"Usina Expansiva\")"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Sábados 14–20 h; domingos 11–20 h",
+            "costo_condiciones_uso": "Eventos privados por catálogo"
+          },
+          "contexto": {
+            "tipo_espacial": "Exterior monumental, ideal para instalaciones",
+            "planos_fuente_datos": "Plano de planta (nivel +6,98 m) en el portfolio de locaciones: https://usinadelarte.ar/wp-content/uploads/2025/03/Locaciones_-_Portfolio_-_Usina_del_arte.pdf",
+            "vinculo_memoria": "Patrimonio industrial, arquitectónico y cultural. Ex usina eléctrica (1916), reinaugurada en 2012.",
+            "que_aporta": "Es ideal para una experiencia sensorial, inmersiva e instalaciones."
+          }
+        },
+        {
+          "id": "usina-del-arte-calle-interna",
+          "nombre": "Calle Interna",
+          "espacio_fisico": {
+            "interior_exterior": "Exterior",
+            "altura": "No aplica (espacio al aire libre)",
+            "capacidad_personas": 270,
+            "superficie": "537 m²",
+            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "No (exterior)",
+            "iluminacion_instalada": "Luz general fija, farolas"
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Paredes de hormigón liso",
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Bajo"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": "No (exterior)",
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Público general y familias (aprox.)",
+            "accesibilidad": null,
+            "circulacion": "Lineal",
+            "escuelas_visitas_guiadas": "Sí, visitas guiadas al edificio (\"Usina Expansiva\")"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Sábados 14–20 h; domingos 11–20 h",
+            "costo_condiciones_uso": "Eventos privados por catálogo"
+          },
+          "contexto": {
+            "tipo_espacial": "Calle privada larga y angosta, ideal para recorrido",
+            "planos_fuente_datos": "Plano de planta (nivel +6,98 m) en el portfolio de locaciones: https://usinadelarte.ar/wp-content/uploads/2025/03/Locaciones_-_Portfolio_-_Usina_del_arte.pdf",
+            "vinculo_memoria": "Patrimonio industrial, arquitectónico y cultural. Ex usina eléctrica (1916), reinaugurada en 2012.",
+            "que_aporta": "Es ideal para una experiencia sensorial, inmersiva e instalaciones."
+          }
+        },
+        {
+          "id": "usina-del-arte-foyer",
+          "nombre": "Foyer",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": null,
+            "capacidad_personas": 250,
+            "superficie": "500 m²",
+            "metros_lineales_pared_util": "Aprox. 65–70 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": null,
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Pared blanca lisa",
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Bajo"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": "Sí",
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": null,
+            "piso": null,
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Público general y familias (aprox.)",
+            "accesibilidad": null,
+            "circulacion": "Distribuidor central",
+            "escuelas_visitas_guiadas": "Sí, visitas guiadas al edificio (\"Usina Expansiva\")"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Sábados 14–20 h; domingos 11–20 h",
+            "costo_condiciones_uso": "Eventos privados por catálogo"
+          },
+          "contexto": {
+            "tipo_espacial": "Interior neutro, ideal para recepciones y exposiciones",
+            "planos_fuente_datos": "Plano de planta (nivel +6,98 m) en el portfolio de locaciones: https://usinadelarte.ar/wp-content/uploads/2025/03/Locaciones_-_Portfolio_-_Usina_del_arte.pdf",
+            "vinculo_memoria": "Patrimonio industrial, arquitectónico y cultural. Ex usina eléctrica (1916), reinaugurada en 2012.",
+            "que_aporta": "Es ideal para una experiencia sensorial, inmersiva e instalaciones."
+          }
+        },
+        {
+          "id": "usina-del-arte-salon-mayor",
+          "nombre": "Salón Mayor",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "12 m",
+            "capacidad_personas": 300,
+            "superficie": "600 m²",
+            "metros_lineales_pared_util": "Aprox. 70–80 m (fachadas internas de piedra París: uso para colgar sin dato)"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": null,
+            "iluminacion_instalada": "Iluminación en estructura truss"
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "No",
+            "pantallas_monitores": null,
+            "equipos_sonido": null,
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Cerchas metálicas reforzadas y puente de grúa",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Muy restringido (fachadas patrimoniales, aprox.)",
+            "piso": "Sectores con ladrillos de vidrio (intervención: sin dato)",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Público general y familias (aprox.)",
+            "accesibilidad": null,
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": "Sí, visitas guiadas al edificio (\"Usina Expansiva\")"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Ascensores de servicio",
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Sábados 14–20 h; domingos 11–20 h",
+            "costo_condiciones_uso": "Eventos privados por catálogo"
+          },
+          "contexto": {
+            "tipo_espacial": "Salón principal, ex sala de turbinas; espacio amplio y flexible para múltiples eventos",
+            "planos_fuente_datos": "Plano de planta (nivel +6,98 m) en el portfolio de locaciones: https://usinadelarte.ar/wp-content/uploads/2025/03/Locaciones_-_Portfolio_-_Usina_del_arte.pdf",
+            "vinculo_memoria": "Patrimonio industrial, arquitectónico y cultural. Ex usina eléctrica (1916), reinaugurada en 2012.",
+            "que_aporta": "Es ideal para una experiencia sensorial, inmersiva e instalaciones."
+          }
+        }
+      ]
+    },
+    {
+      "id": "proa",
+      "nombre": "PROA",
+      "cantidad_salas": 4,
+      "salas": [
+        {
+          "id": "proa-sala-1",
+          "nombre": "Sala 1",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 90,
+            "superficie": "≈130–170 m²",
+            "metros_lineales_pared_util": "Aprox. 30–40 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–2 temporales (no fijos)",
+            "superficies_para_proyectar": "Sí, muros blancos y tabiques",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles suspendidos de techo, varios puntos distribuidos en toda la sala",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, museografía temporal / gráfica / montaje",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí"
+          },
+          "publico": {
+            "publico_habitual": "Arte contemporáneo, turistas, estudiantes, escuelas",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Inicio del recorrido en PB, se conecta con Sala 2",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "2–4 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 12–19 h",
+            "costo_condiciones_uso": "Institución privada; programación/alianzas curatoriales"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería contemporánea / caja blanca",
+            "planos_fuente_datos": "Sin plano encontrado. Guía de acceso: https://assets.una.edu.ar/files/file/critica-de-arte/2023/2023-una-ca-presentacion_proyectos-guia_acceso_fundacion_proa.pdf",
+            "vinculo_memoria": "Relación territorial con La Boca + producción cultural contemporánea.",
+            "que_aporta": "Ideal para introducir la propuesta y presentar el primer núcleo del recorrido de forma clara y controlada."
+          }
+        },
+        {
+          "id": "proa-sala-2",
+          "nombre": "Sala 2",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 120,
+            "superficie": "≈170–220 m²",
+            "metros_lineales_pared_util": "Aprox. 35–45 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–3 temporales (no fijos)",
+            "superficies_para_proyectar": "Sí, muros blancos y tabiques",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Trama técnica de techo + múltiples rieles; muchos puntos de suspensión",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, museografía temporal / gráfica / montaje",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí, gran capacidad"
+          },
+          "publico": {
+            "publico_habitual": "Arte contemporáneo, turistas, estudiantes, escuelas",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Libre, conecta con Salas 1 y 3",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "3–5 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 12–19 h",
+            "costo_condiciones_uso": "Institución privada; programación/alianzas curatoriales"
+          },
+          "contexto": {
+            "tipo_espacial": "Gran galería contemporánea",
+            "planos_fuente_datos": "Sin plano encontrado. Guía de acceso: https://assets.una.edu.ar/files/file/critica-de-arte/2023/2023-una-ca-presentacion_proyectos-guia_acceso_fundacion_proa.pdf",
+            "vinculo_memoria": "Relación territorial con La Boca + producción cultural contemporánea.",
+            "que_aporta": "Ideal para el momento principal de la experiencia: permite instalaciones grandes, piezas centrales y recorridos más libres."
+          }
+        },
+        {
+          "id": "proa-sala-3",
+          "nombre": "Sala 3",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 80,
+            "superficie": "≈100–140 m²",
+            "metros_lineales_pared_util": "Aprox. 30–40 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–2 temporales (no fijos)",
+            "superficies_para_proyectar": "Sí, muros blancos y tabiques",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Medio"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles/soportes puntuales; menos puntos que Sala 2",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, museografía temporal / gráfica / montaje",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí, escala menor"
+          },
+          "publico": {
+            "publico_habitual": "Arte contemporáneo, turistas, estudiantes, escuelas",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Final del recorrido en PB",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "2–4 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 12–19 h",
+            "costo_condiciones_uso": "Institución privada; programación/alianzas curatoriales"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería compacta",
+            "planos_fuente_datos": "Sin plano encontrado. Guía de acceso: https://assets.una.edu.ar/files/file/critica-de-arte/2023/2023-una-ca-presentacion_proyectos-guia_acceso_fundacion_proa.pdf",
+            "vinculo_memoria": "Relación territorial con La Boca + producción cultural contemporánea.",
+            "que_aporta": "Funciona muy bien como núcleo más íntimo o de cierre."
+          }
+        },
+        {
+          "id": "proa-sala-4-primer-piso-aprox",
+          "nombre": "Sala 4 (primer piso, aprox.)",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 120,
+            "superficie": "≈180–230 m²",
+            "metros_lineales_pared_util": "Aprox. 40–50 m"
+          },
+          "luz": {
+            "luz_natural": null,
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles/spots"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–3 temporales (no fijos)",
+            "superficies_para_proyectar": "Sí, muros blancos y tabiques",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Medio-alto"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos y puntos de suspensión distribuidos; buena cobertura",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, museografía temporal / gráfica / montaje",
+            "piso": "Sí, reversible",
+            "armar_estructuras": "Sí, gran capacidad"
+          },
+          "publico": {
+            "publico_habitual": "Arte contemporáneo, turistas, estudiantes, escuelas",
+            "accesibilidad": "Acceso para personas con movilidad reducida",
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": "3–5 días",
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 12–19 h",
+            "costo_condiciones_uso": "Institución privada; programación/alianzas curatoriales"
+          },
+          "contexto": {
+            "tipo_espacial": "Gran galería independiente",
+            "planos_fuente_datos": "Sin plano encontrado. Guía de acceso: https://assets.una.edu.ar/files/file/critica-de-arte/2023/2023-una-ca-presentacion_proyectos-guia_acceso_fundacion_proa.pdf",
+            "vinculo_memoria": "Relación territorial con La Boca + producción cultural contemporánea.",
+            "que_aporta": "Ideal para una experiencia autónoma e inmersiva."
+          }
+        }
+      ]
+    },
+    {
+      "id": "centro-cultural-borges",
+      "nombre": "Centro Cultural Borges",
+      "cantidad_salas": 3,
+      "salas": [
+        {
+          "id": "centro-cultural-borges-plaza-seca",
+          "nombre": "Plaza Seca",
+          "espacio_fisico": {
+            "interior_exterior": null,
+            "altura": null,
+            "capacidad_personas": null,
+            "superficie": "300 m²",
+            "metros_lineales_pared_util": null
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "No",
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Sobre paredes",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Bajo"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": null,
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Muy restringido",
+            "piso": "Muy restringido",
+            "armar_estructuras": "Sí, escala menor"
+          },
+          "publico": {
+            "publico_habitual": "Público general, cultural",
+            "accesibilidad": null,
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": null
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 14–20 h",
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+          },
+          "contexto": {
+            "tipo_espacial": null,
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://www.tiempoar.com.ar/ta_article/el-centro-cultural-borges-vuelve-a-ser-gestionado-por-el-ministerio-de-cultura/ | https://www.argentina.gob.ar/node/368104 | https://www.argentina.gob.ar/node/353646",
+            "vinculo_memoria": "Edificio de Galerías Pacífico, Monumento Histórico Nacional (1989) y primera sede del Museo Nacional de Bellas Artes.",
+            "que_aporta": "Ubicación céntrica y muy transitada dentro de un centro comercial: llega a público que no va a buscar una muestra de memoria (aprox.)"
+          }
+        },
+        {
+          "id": "centro-cultural-borges-pabellon-ii",
+          "nombre": "Pabellón II",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": null,
+            "capacidad_personas": null,
+            "superficie": null,
+            "metros_lineales_pared_util": null
+          },
+          "luz": {
+            "luz_natural": null,
+            "posibilidad_oscurecimiento": null,
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Sobre paredes",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Alto"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": null,
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización, reversible",
+            "piso": "Sí, con autorización, reversible",
+            "armar_estructuras": "Sí, escala menor"
+          },
+          "publico": {
+            "publico_habitual": "Público general, cultural",
+            "accesibilidad": null,
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": null
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 14–20 h",
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala de exposiciones temporarias",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://www.tiempoar.com.ar/ta_article/el-centro-cultural-borges-vuelve-a-ser-gestionado-por-el-ministerio-de-cultura/ | https://www.argentina.gob.ar/node/368104 | https://www.argentina.gob.ar/node/353646",
+            "vinculo_memoria": "Edificio de Galerías Pacífico, Monumento Histórico Nacional (1989) y primera sede del Museo Nacional de Bellas Artes.",
+            "que_aporta": "Ubicación céntrica y muy transitada dentro de un centro comercial: llega a público que no va a buscar una muestra de memoria (aprox.)"
+          }
+        },
+        {
+          "id": "centro-cultural-borges-pabellon-iv",
+          "nombre": "Pabellón IV",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": null,
+            "capacidad_personas": null,
+            "superficie": null,
+            "metros_lineales_pared_util": null
+          },
+          "luz": {
+            "luz_natural": null,
+            "posibilidad_oscurecimiento": null,
+            "iluminacion_instalada": null
+          },
+          "audiovisual": {
+            "proyectores_propios": null,
+            "superficies_para_proyectar": "Sobre paredes",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición",
+            "aislamiento_acustico": "Alto"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": null,
+            "climatizacion": null,
+            "estructura_para_colgar": null,
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, con autorización, reversible",
+            "piso": "Sí, con autorización, reversible",
+            "armar_estructuras": "Sí, escala menor"
+          },
+          "publico": {
+            "publico_habitual": "Público general, cultural",
+            "accesibilidad": null,
+            "circulacion": "Libre",
+            "escuelas_visitas_guiadas": null
+          },
+          "produccion": {
+            "accesos_carga_descarga": null,
+            "tiempos_montaje": null,
+            "deposito": null,
+            "horarios_apertura": "Miércoles a domingo 14–20 h",
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+          },
+          "contexto": {
+            "tipo_espacial": "Sala galería para exposiciones",
+            "planos_fuente_datos": "Sin plano encontrado. Fuentes: https://www.tiempoar.com.ar/ta_article/el-centro-cultural-borges-vuelve-a-ser-gestionado-por-el-ministerio-de-cultura/ | https://www.argentina.gob.ar/node/368104 | https://www.argentina.gob.ar/node/353646",
+            "vinculo_memoria": "Edificio de Galerías Pacífico, Monumento Histórico Nacional (1989) y primera sede del Museo Nacional de Bellas Artes.",
+            "que_aporta": "Ubicación céntrica y muy transitada dentro de un centro comercial: llega a público que no va a buscar una muestra de memoria (aprox.)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "museo-de-arte-moderno",
+      "nombre": "Museo de Arte Moderno",
+      "cantidad_salas": 4,
+      "salas": [
+        {
+          "id": "museo-de-arte-moderno-sala-c",
+          "nombre": "Sala C",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4,5–5 m",
+            "capacidad_personas": 120,
+            "superficie": "≈180–230 m²",
+            "metros_lineales_pared_util": "Aprox. 40–50 m"
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles + spots orientables en techo"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–2 temporales (no fijos)",
+            "superficies_para_proyectar": "Muros blancos amplios + panelería",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición (2–4 puntos)",
+            "aislamiento_acustico": "Sala cerrada; separación mediante accesos interiores"
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos de techo, muchos puntos distribuidos",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, pintura, gráfica, vinilos y fijaciones según montaje / autorización",
+            "piso": "Sí, intervención / cobertura reversible",
+            "armar_estructuras": "Sí, gran capacidad"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, estudiantes, familias, turistas, público de arte",
+            "accesibilidad": "Ascensor + circulación accesible",
+            "circulacion": null,
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Acceso técnico institucional, apto para piezas grandes",
+            "tiempos_montaje": "3–5 días",
+            "deposito": null,
+            "horarios_apertura": "Lunes, miércoles, jueves y viernes 11–19 h; sábados, domingos y feriados 11–20 h",
+            "costo_condiciones_uso": "Programación museística / proyectos institucionales"
+          },
+          "contexto": {
+            "tipo_espacial": "Caja blanca museográfica",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Memoria del arte y el diseño moderno / contemporáneo argentino.",
+            "que_aporta": "Gran flexibilidad museográfica y técnica, con salas amplias y conectadas que permiten combinar instalación, audiovisual, archivo y recorridos de varias etapas dentro de un mismo nivel."
+          }
+        },
+        {
+          "id": "museo-de-arte-moderno-sala-d",
+          "nombre": "Sala D",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4–4,5 m",
+            "capacidad_personas": 80,
+            "superficie": "≈120–170 m²",
+            "metros_lineales_pared_util": "Aprox. 30–40 m"
+          },
+          "luz": {
+            "luz_natural": "Poca",
+            "posibilidad_oscurecimiento": "Sí",
+            "iluminacion_instalada": "Rieles + spots orientables"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–3 temporales (no fijos)",
+            "superficies_para_proyectar": "Muros blancos + paneles",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición (2–4 puntos)",
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos de techo, muchos puntos distribuidos",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, pintura, gráfica, vinilos y fijaciones según montaje / autorización",
+            "piso": "Sí, intervención / cobertura reversible",
+            "armar_estructuras": "Sí, escala mediana"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, estudiantes, familias, turistas, público de arte",
+            "accesibilidad": "Ascensor + circulación accesible",
+            "circulacion": null,
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Acceso técnico institucional, apto para piezas grandes",
+            "tiempos_montaje": "2–4 días",
+            "deposito": null,
+            "horarios_apertura": "Lunes, miércoles, jueves y viernes 11–19 h; sábados, domingos y feriados 11–20 h",
+            "costo_condiciones_uso": "Programación museística / proyectos institucionales"
+          },
+          "contexto": {
+            "tipo_espacial": "Galería compacta",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Memoria del arte y el diseño moderno / contemporáneo argentino.",
+            "que_aporta": "Gran flexibilidad museográfica y técnica, con salas amplias y conectadas que permiten combinar instalación, audiovisual, archivo y recorridos de varias etapas dentro de un mismo nivel."
+          }
+        },
+        {
+          "id": "museo-de-arte-moderno-sala-e",
+          "nombre": "Sala E",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4,5–5 m",
+            "capacidad_personas": 120,
+            "superficie": "≈180–230 m²",
+            "metros_lineales_pared_util": "Aprox. 40–50 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "Sí, con control de aberturas",
+            "iluminacion_instalada": "Rieles + spots distribuidos"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–3 temporales (no fijos)",
+            "superficies_para_proyectar": "Muros amplios",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición (2–4 puntos)",
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, pintura, gráfica, vinilos y fijaciones según montaje / autorización",
+            "piso": "Sí, intervención / cobertura reversible",
+            "armar_estructuras": "Sí, gran capacidad"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, estudiantes, familias, turistas, público de arte",
+            "accesibilidad": "Ascensor + circulación accesible",
+            "circulacion": null,
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Acceso técnico institucional, apto para piezas grandes",
+            "tiempos_montaje": "3–5 días",
+            "deposito": null,
+            "horarios_apertura": "Lunes, miércoles, jueves y viernes 11–19 h; sábados, domingos y feriados 11–20 h",
+            "costo_condiciones_uso": "Programación museística / proyectos institucionales"
+          },
+          "contexto": {
+            "tipo_espacial": "Gran galería museográfica",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Memoria del arte y el diseño moderno / contemporáneo argentino.",
+            "que_aporta": "Gran flexibilidad museográfica y técnica, con salas amplias y conectadas que permiten combinar instalación, audiovisual, archivo y recorridos de varias etapas dentro de un mismo nivel."
+          }
+        },
+        {
+          "id": "museo-de-arte-moderno-sala-f",
+          "nombre": "Sala F",
+          "espacio_fisico": {
+            "interior_exterior": "Interior",
+            "altura": "≈4,5–5 m",
+            "capacidad_personas": 110,
+            "superficie": "≈160–220 m²",
+            "metros_lineales_pared_util": "Aprox. 35–45 m"
+          },
+          "luz": {
+            "luz_natural": "Sí",
+            "posibilidad_oscurecimiento": "Sí, con control de aberturas",
+            "iluminacion_instalada": "Rieles + spots distribuidos"
+          },
+          "audiovisual": {
+            "proyectores_propios": "≈1–3 temporales (no fijos)",
+            "superficies_para_proyectar": "Muros amplios",
+            "pantallas_monitores": "Incorporables",
+            "equipos_sonido": "Incorporables según exposición (2–4 puntos)",
+            "aislamiento_acustico": null
+          },
+          "tecnico": {
+            "electricidad_tomas": null,
+            "wifi": "Sí",
+            "climatizacion": "Sí",
+            "estructura_para_colgar": "Rieles técnicos",
+            "carga_max_colgar": null
+          },
+          "intervencion": {
+            "paredes": "Sí, pintura, gráfica, vinilos y fijaciones según montaje / autorización",
+            "piso": "Sí, intervención / cobertura reversible",
+            "armar_estructuras": "Sí, gran capacidad"
+          },
+          "publico": {
+            "publico_habitual": "Jóvenes, estudiantes, familias, turistas, público de arte",
+            "accesibilidad": "Ascensor + circulación accesible",
+            "circulacion": null,
+            "escuelas_visitas_guiadas": "Sí"
+          },
+          "produccion": {
+            "accesos_carga_descarga": "Acceso técnico institucional, apto para piezas grandes",
+            "tiempos_montaje": "3–5 días",
+            "deposito": null,
+            "horarios_apertura": "Lunes, miércoles, jueves y viernes 11–19 h; sábados, domingos y feriados 11–20 h",
+            "costo_condiciones_uso": "Programación museística / proyectos institucionales"
+          },
+          "contexto": {
+            "tipo_espacial": "Gran galería museográfica",
+            "planos_fuente_datos": "Sin plano encontrado.",
+            "vinculo_memoria": "Memoria del arte y el diseño moderno / contemporáneo argentino.",
+            "que_aporta": "Gran flexibilidad museográfica y técnica, con salas amplias y conectadas que permiten combinar instalación, audiovisual, archivo y recorridos de varias etapas dentro de un mismo nivel."
+          }
+        }
+      ]
+    }
+  ]
+}

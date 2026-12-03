@@ -1,0 +1,123 @@
+/* ─────────────────────────────────────────────────────────────
+   LA PANTALLA DE ENTRADA (paginas/Entrada.jsx)
+
+   Fondo blanco con una grilla casi invisible. La apertura del logo, la grilla y
+   la aparición de las filas las maneja AperturaLogo (estilos en
+   styles/aperturaLogo.css). Sin sombras ni colores.
+   ───────────────────────────────────────────────────────────── */
+
+/* La máscara (radial, centrada en el logo) la arma lib/panalEntrada.ts: sin grilla detrás del logo y la frase, y cada vez más hacia los bordes. */
+
+
+/* ─────────────────────────────────────────────────────────────
+   LAS FILAS DE ABAJO (componentes/entrada/FilasEntrada.jsx)
+
+   Reposo: texto negro sobre blanco, con una línea fina arriba.
+   Hover, foco y toque: la fila se rellena de negro con el texto blanco y la
+   banda crece --crece hacia arriba y hacia abajo, por encima de la vecina.
+      ───────────────────────────────────────────────────────────── */
+.entrada-fila {
+  --crece: 12px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  /* El mismo margen lateral que el resto de la web (tailwind: spacing.margen). */
+  padding: 0 max(16px, 4.17vw);
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+  transition: color 200ms ease-out;
+}
+.entrada-fila:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+.entrada-fila-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  opacity: 0;
+  transition:
+    top 200ms ease-out,
+    bottom 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.entrada-fila-titulo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, min(5vw, 6.5dvh), 72px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.entrada-fila:focus-visible,
+.entrada-fila:active {
+  z-index: 2;
+  color: var(--paper);
+}
+.entrada-fila:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -6px;
+}
+.entrada-fila:focus-visible .entrada-fila-fondo,
+.entrada-fila:active .entrada-fila-fondo {
+  top: calc(var(--crece) * -1);
+  bottom: calc(var(--crece) * -1);
+  opacity: 1;
+}
+/* El mouse: solo donde hay mouse de verdad, para que el toque no deje la fila "pegada". */
+@media (hover: hover) {
+  .entrada-fila:hover {
+    z-index: 2;
+    color: var(--paper);
+  }
+  .entrada-fila:hover .entrada-fila-fondo {
+    top: calc(var(--crece) * -1);
+    bottom: calc(var(--crece) * -1);
+    opacity: 1;
+  }
+}
+
+.entrada-fila-texto {
+  max-width: 40ch;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* En pantallas anchas la descripción entra en una sola línea. */
+@media (min-width: 1024px) {
+  .entrada-fila-texto {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+/* Celular: el título, más chico. */
+@media (max-width: 639px) {
+  .entrada-fila {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+  .entrada-fila-titulo {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+  .entrada-fila-texto {
+    max-width: none;
+    font-size: 12px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada-fila,
+  .entrada-fila-fondo {
+    transition: none;
+  }
+}

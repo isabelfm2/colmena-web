@@ -1,0 +1,78 @@
+/* ─────────────────────────────────────────────────────────────
+   EL MAPA DE ESPACIOS (componentes/espacios/MapaEspacios.jsx)
+
+   Las columnas suben desde el suelo una detrás de otra al cargar; con el
+   mouse o el teclado cada una sube unos px más. Sin sombras difusas.
+   Con "reducir movimiento" no hay animación.
+   ───────────────────────────────────────────────────────────── */
+.mapa-columna {
+  animation: mapa-sube var(--dur, 500ms) ease-out both;
+  animation-delay: var(--demora, 0ms);
+}
+@keyframes mapa-sube {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mapa-columna-btn {
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 150ms ease-out,
+    opacity 200ms ease-out;
+}
+.mapa-aro {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+  opacity: 0;
+}
+.mapa-columna-btn:focus-visible .mapa-aro {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-columna {
+    animation: none;
+  }
+  .mapa-columna-btn {
+    transition: none;
+  }
+}
+
+/* El panel de la derecha cambia con un fade corto. */
+.panel-fade {
+  animation: panel-fade 200ms ease-out both;
+}
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* En celular, la hoja sube desde abajo. */
+.hoja-espacio {
+  animation: hoja-sube 260ms ease-out both;
+}
+@keyframes hoja-sube {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-fade,
+  .hoja-espacio {
+    animation: none;
+  }
+}

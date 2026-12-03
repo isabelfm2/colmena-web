@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Tema claro/oscuro: se aplica antes de pintar para que no parpadee. -->
+    <script>
+      try {
+        var t = localStorage.getItem('colmena:tema')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light')
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colmena</title>
+    <!-- IBM Plex Mono: la segunda familia (ver src/styles/tipografia.css). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta
+      name="description"
+      content="Colmena propone activaciones de memoria para espacios culturales, a partir del pedido de una institución."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
