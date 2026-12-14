@@ -59,7 +59,7 @@ export const EXHIBICIONES: Record<Exhibicion['id'], Exhibicion> = {
     nombreSalas: 'Sala cronopios',
     modelo: 'cronopios-exhibicion-liviano.glb',
     salaVacia: 'ccr-sala-cronopios.glb',
-    medidas: { alto: 4, perimetro: PERIMETRO_CRONOPIOS, entrada: { x: 0, z: 20.1, mirarX: 0, mirarZ: 4.6 } },
+    medidas: { alto: 4, perimetro: PERIMETRO_CRONOPIOS, entrada: { x: 0, z: 15, mirarX: 0, mirarZ: 4.6 } },
     configuraciones: [],
   },
 }
