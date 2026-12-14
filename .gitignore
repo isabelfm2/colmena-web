@@ -48,3 +48,6 @@ desktop.ini
 *.zip
 *.rar
 *.psd
+
+# Exportaciones de Rhino sin achicar (ver scripts/achicar-exhibicion.mjs)
+public/models/*-exhibicion.glb

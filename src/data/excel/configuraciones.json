@@ -1,0 +1,542 @@
+{
+  "CF01": {
+    "grupo": "HABITAR",
+    "nombre": "Banco/mesa baja",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 8
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 1
+      }
+    ]
+  },
+  "CF02": {
+    "grupo": "HABITAR",
+    "nombre": "Mesa alta/vitrina",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 2
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 6
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 2
+      }
+    ]
+  },
+  "CF03": {
+    "grupo": "HABITAR",
+    "nombre": "Mesa apilada",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 8
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 8
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N05 Esquina 4 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 2
+      }
+    ]
+  },
+  "CF04": {
+    "grupo": "HABITAR",
+    "nombre": "Gradas",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 36
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 12
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 12
+      },
+      {
+        "pieza": "N05 Esquina 4 vías",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 6
+      }
+    ]
+  },
+  "CF05": {
+    "grupo": "HABITAR",
+    "nombre": "Atriles de lectura",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Luz 50",
+        "cantidad": 3
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 3
+      }
+    ]
+  },
+  "CF06": {
+    "grupo": "EXHIBIR",
+    "nombre": "Tótem",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 2
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 10
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Luz 100",
+        "cantidad": 1
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 1
+      }
+    ]
+  },
+  "CF07": {
+    "grupo": "EXHIBIR",
+    "nombre": "Bastidor de proyección",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 6
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 2
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 2
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N04 T",
+        "cantidad": 2
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 1
+      }
+    ]
+  },
+  "CF08": {
+    "grupo": "EXHIBIR",
+    "nombre": "Muro de celdas",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 96
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 16
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 16
+      },
+      {
+        "pieza": "N05 Esquina 4 vías",
+        "cantidad": 32
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 12
+      }
+    ]
+  },
+  "CF09": {
+    "grupo": "EXHIBIR",
+    "nombre": "Estantería-archivo",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 144
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 48
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 24
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 24
+      },
+      {
+        "pieza": "N05 Esquina 4 vías",
+        "cantidad": 72
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 24
+      }
+    ]
+  },
+  "CF10": {
+    "grupo": "EXHIBIR",
+    "nombre": "Lámpara de pie",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 24
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Luz 100",
+        "cantidad": 12
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 12
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 12
+      }
+    ]
+  },
+  "CF11": {
+    "grupo": "RECORRER",
+    "nombre": "Laberinto",
+    "piezas": [
+      {
+        "pieza": "Barra 100",
+        "cantidad": 73
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 25
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 25
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 10
+      },
+      {
+        "pieza": "N04 T",
+        "cantidad": 11
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 15
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 8
+      }
+    ]
+  },
+  "CF12": {
+    "grupo": "RECORRER",
+    "nombre": "Túnel de anillos",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 60
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 24
+      },
+      {
+        "pieza": "Luz 100",
+        "cantidad": 6
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 24
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 24
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 6
+      }
+    ]
+  },
+  "CF13": {
+    "grupo": "RECORRER",
+    "nombre": "Cápsula",
+    "piezas": [
+      {
+        "pieza": "Barra 100",
+        "cantidad": 16
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 8
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 4
+      }
+    ]
+  },
+  "CF14": {
+    "grupo": "RECORRER",
+    "nombre": "Arco de entrada",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 3
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N02 Lineal",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N04 T",
+        "cantidad": 2
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 1
+      }
+    ]
+  },
+  "CF15": {
+    "grupo": "RECORRER",
+    "nombre": "Torre",
+    "piezas": [
+      {
+        "pieza": "Barra 100",
+        "cantidad": 24
+      },
+      {
+        "pieza": "Base",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N05 Esquina 4 vías",
+        "cantidad": 8
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 3
+      }
+    ]
+  },
+  "CF16": {
+    "grupo": "COLGAR",
+    "nombre": "Escalera colgante",
+    "piezas": [
+      {
+        "pieza": "Barra 100",
+        "cantidad": 10
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N04 T",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 2
+      }
+    ]
+  },
+  "CF17": {
+    "grupo": "COLGAR",
+    "nombre": "Constelación",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 100
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 30
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 79
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 32
+      }
+    ]
+  },
+  "CF18": {
+    "grupo": "COLGAR",
+    "nombre": "Techo de telas",
+    "piezas": [
+      {
+        "pieza": "Barra 100",
+        "cantidad": 30
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 12
+      },
+      {
+        "pieza": "N04 T",
+        "cantidad": 12
+      },
+      {
+        "pieza": "Tela",
+        "cantidad": 9
+      }
+    ]
+  },
+  "CF19": {
+    "grupo": "COLGAR",
+    "nombre": "Lámpara colgante",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 2
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 10
+      },
+      {
+        "pieza": "Luz 100",
+        "cantidad": 2
+      },
+      {
+        "pieza": "N01 Codo",
+        "cantidad": 4
+      },
+      {
+        "pieza": "N03 Esquina 3 vías",
+        "cantidad": 4
+      },
+      {
+        "pieza": "Panel",
+        "cantidad": 1
+      }
+    ]
+  },
+  "CF20": {
+    "grupo": "COLGAR",
+    "nombre": "Móvil de archivo",
+    "piezas": [
+      {
+        "pieza": "Barra 50",
+        "cantidad": 6
+      },
+      {
+        "pieza": "Barra 100",
+        "cantidad": 3
+      }
+    ]
+  }
+}

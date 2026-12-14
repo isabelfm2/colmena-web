@@ -52,7 +52,12 @@ export default function GenerarExperiencia() {
           ...base,
           respuestas: {
             ...base.respuestas,
-            espacio: { ...base.respuestas.espacio, modo: 'catalogo', catalogoId: espacioId },
+            espacio: {
+              ...base.respuestas.espacio,
+              modo: 'catalogo',
+              espacioId,
+              salaIds: base.respuestas.espacio.espacioId === espacioId ? base.respuestas.espacio.salaIds : [],
+            },
           },
         },
       }

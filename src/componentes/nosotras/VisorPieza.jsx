@@ -4,6 +4,7 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import EsperaVisor from './EsperaVisor'
 import { VISOR_PIEZAS as V } from '../../config/piezas3d'
 import { grupos as GRUPOS, piezas3d, piezas3dTextos as T } from '../../content/piezas3d'
 import { armarPieza, soltarPieza, tomarPieza, vaciarPiezas } from '../../lib/armarPieza'
@@ -375,6 +376,8 @@ export default function VisorPieza({ actual, alIr, visible, conMovimiento, estad
 
   const id = piezas3d[actual].id
   const aviso = fallidas.has(id) ? T.error : listas.has(id) ? null : T.cargando
+  // El telón solo tapa la primera carga: después, al pasar de pieza, la ruleta sigue a la vista.
+  const hayModelo = listas.size > 0 || fallidas.size > 0
 
   return (
     <div
@@ -432,7 +435,9 @@ export default function VisorPieza({ actual, alIr, visible, conMovimiento, estad
         })}
       </Canvas>
 
-      {aviso && (
+      <EsperaVisor texto={T.cargando} listo={hayModelo} />
+
+      {hayModelo && aviso && (
         <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-nota text-gris" aria-live="polite">
           {aviso}
         </span>

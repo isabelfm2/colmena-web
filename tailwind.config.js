@@ -26,6 +26,15 @@ export default {
       'migratoria-texto': 'rgb(var(--cat-migratoria-texto-rgb) / <alpha-value>)',
       artistica: 'rgb(var(--cat-artistica-rgb) / <alpha-value>)',
       'artistica-texto': 'rgb(var(--cat-artistica-texto-rgb) / <alpha-value>)',
+      // Paleta de la identidad (fondos y acentos de sección).
+      bordo: 'var(--bordo)',
+      naranja: 'var(--naranja)',
+      lila: 'var(--lila)',
+      celeste: 'var(--celeste)',
+      'amarillo-palido': 'var(--amarillo-palido)',
+      'celeste-palido': 'var(--celeste-palido)',
+      negro: 'var(--negro)',
+      blanco: 'var(--blanco)',
     },
 
     // --- TIPOGRAFÍA ---

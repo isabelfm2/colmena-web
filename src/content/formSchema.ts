@@ -89,15 +89,15 @@ export const PASOS: Paso[] = [
   {
     id: 'tipoMemoria',
     tipo: 'hexagonos',
-    etiquetaCorta: 'Tipo de memoria',
-    titulo: '¿Con qué tipo de memoria trabaja tu proyecto?',
+    etiquetaCorta: 'Tipo de recuerdo',
+    titulo: '¿Con qué tipo de recuerdo trabaja tu proyecto?',
     ayuda: '[placeholder] Elegí la que más se acerque.',
     opciones: tiposMemoria.map((t) => ({
       valor: t.id,
       etiqueta: t.nombre,
       descripcion: t.descripcion,
     })),
-    validacion: { requerido: true, mensaje: 'Elegí un tipo de memoria para seguir.' },
+    validacion: { requerido: true, mensaje: 'Elegí un tipo de recuerdo para seguir.' },
   },
   {
     id: 'transmitir',
@@ -131,7 +131,7 @@ export const PASOS: Paso[] = [
     tipo: 'espacio',
     etiquetaCorta: 'Espacio',
     titulo: '¿En qué espacio sería?',
-    ayuda: 'Elegí una sala del catálogo o contanos cómo es tu espacio.',
+    ayuda: 'Elegí salas del catálogo o contanos cómo es tu espacio.',
   },
   {
     id: 'resumen',
@@ -152,15 +152,14 @@ export const ESPACIO = {
   ],
   /** Textos del selector del catálogo. */
   espacioEtiqueta: 'Espacio',
-  salaEtiqueta: 'Sala',
+  salaEtiqueta: 'Salas',
+  salaAyuda: 'Podés elegir más de una.',
   elegir: 'Elegir',
   capacidad: 'Capacidad',
   superficie: 'Superficie',
-  personas: (n: number) => `${n.toLocaleString('es-AR')} personas`,
-  ocultas: (n: number, minimo: number) =>
-    `${n === 1 ? 'No se muestra 1 sala' : `No se muestran ${n} salas`} con capacidad menor a ${minimo} personas.`,
-  quedaChica: (minimo: number) => `Para esa cantidad de personas por día conviene una sala de ${minimo} personas o más.`,
-  catalogoVacio: 'Elegí un espacio y una sala para seguir.',
+  personas: (n: string) => `${n} personas`,
+  quedaChica: (minimo: number) => `Para esa cantidad de personas por día conviene sumar salas hasta llegar a ${minimo} personas o más.`,
+  catalogoVacio: 'Elegí un espacio y al menos una sala para seguir.',
   modoVacio: 'Elegí si es del catálogo o un espacio propio.',
   camposPropios: [
     {

@@ -105,7 +105,8 @@
   }
   .hoja-a4 {
     width: 210mm;
-    min-height: 297mm;
+    height: 296.5mm; /* apenas menos que A4: así nunca salta a una segunda hoja */
+    overflow: hidden;
     margin: 0 !important;
     box-shadow: none !important;
   }

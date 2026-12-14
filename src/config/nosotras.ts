@@ -72,8 +72,8 @@ export const GRAFICO = {
 // ─────────────────────────────────────────────────────────────
 //  "CÓMO TRABAJAMOS": LA GRILLA ÚNICA DE LOS PASOS
 //  (componentes/nosotras/PasosConGrilla.jsx). El dibujo en sí son datos
-//  generados con semilla fija: src/content/grillaPasos.ts, que sale de
-//  scripts/generar-grilla-pasos.mjs (ahí están las perillas de cantidad,
+//  generados con semilla fija para el tamaño del bloque, en
+//  src/lib/grillaPasos.ts (ahí están las perillas de cantidad,
 //  opacidad, espesores y desvanecimiento).
 // ─────────────────────────────────────────────────────────────
 export const GRILLA_PASOS = {
@@ -90,3 +90,6 @@ export const GRILLA_PASOS = {
   /** Hasta qué ancho de pantalla (px) los pasos van apilados, sin texto fijo. */
   anchoCelular: 768,
 }
+
+/** Cuánto se queda quieta Configuraciones al llegar arriba (solo escritorio). '0px' = sin pausa. */
+export const PAUSA_CONFIGURACIONES = '25vh'

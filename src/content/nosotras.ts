@@ -56,3 +56,11 @@ export const nosotrasTextos = {
   /** El botón de la pantalla final. A dónde lleva: src/config/contacto.js. */
   colaborar: 'Quiero colaborar con ustedes',
 }
+
+/** La pausa antes de Configuraciones (componentes/nosotras/IntroPiezas.jsx). */
+export const introPiezas = {
+  etiqueta: 'Las piezas',
+  titulo: 'Pocas piezas, muchas exhibiciones',
+  texto:
+    'Colmena trabaja con un sistema de piezas modulares (barras, bases, nexos, paneles y telas) que se combinan de distintas maneras. Con las mismas piezas se arman recorridos, laberintos, túneles y salas distintas, adaptadas a cada comunidad y a cada espacio.',
+}

@@ -22,7 +22,8 @@
       filtros, marcadores del mapa, fechas del calendario, recorrido o render).
    2. Los TRES juntos y parejos = Colmena en general (las bandas del hero, los
       tres hexágonos del gráfico).
-   3. Todo lo demás, en blanco, negro y grises.
+   3. Todo lo demás, en blanco, negro y grises, o la paleta de la identidad
+      (abajo) como fondo de sección.
    4. Saltos de color: uno o dos por página, como mucho.
    5. Sobre un color de categoría, SIEMPRE su par: Artística #DBF58A sobre
       #EB4B11; Migratoria #DB2A85 sobre #F7F5BC; Cívico-política #7CD0DA sobre
@@ -72,6 +73,17 @@
   --cat-artistica-texto-rgb: 219 245 138;
   --artistica-bg: var(--cat-artistica);
   --artistica-fg: var(--cat-artistica-texto);
+
+  /* PALETA DE LA IDENTIDAD — colores fijos (iguales en claro y oscuro) para
+     fondos y acentos de sección. Encima va --negro. No son los de las
+     categorías. En Tailwind: bg-celeste, text-negro, etc. */
+  --bordo: #c43c4e;
+  --naranja: #f9a81c;
+  --lila: #d7a7d2;
+  --celeste: #7ed0db;
+  --amarillo-palido: #f6f3be;
+  --celeste-palido: #d6f3f6;
+  --negro: #000000;
 
   /* Acento neutro (sin categoría): resalta una parte en Piezas expositivas. */
   --acento: rgb(var(--ink-rgb) / 0.28);

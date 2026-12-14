@@ -37,9 +37,9 @@ const tipo = (
 }
 
 export const tiposMemoria: TipoMemoria[] = [
-  tipo('civico-politica', 'civica', 'Cívico-política', '[placeholder] Memoria ligada a hechos y luchas de la vida pública.'),
-  tipo('migratoria', 'migratoria', 'Migratoria', '[placeholder] Memoria de los desplazamientos y las llegadas.'),
-  tipo('artistica', 'artistica', 'Artística', '[placeholder] Memoria que se cuenta a través de obras y expresiones.'),
+  tipo('civico-politica', 'civica', 'Cívico-política', '[placeholder] Recuerdos de hechos y luchas de la vida pública.'),
+  tipo('migratoria', 'migratoria', 'Migratoria', '[placeholder] Identidad hecha de desplazamientos y llegadas.'),
+  tipo('artistica', 'artistica', 'Artística', '[placeholder] Recuerdos que se cuentan a través de obras y expresiones.'),
 ]
 
 export const tipoMemoriaPorId = (id: string): TipoMemoria | undefined =>

@@ -26,6 +26,8 @@ export interface ModeloConfig {
   interior: { minX: number; maxX: number; minZ: number; maxZ: number }
   /** Altura del cielorraso, en unidades del archivo. El piso está en y = 0. */
   alto: number
+  /** true = se respetan los colores del archivo, aunque sean muy oscuros. */
+  materialesPropios?: boolean
 }
 
 /** Los modelos conocidos, por nombre de archivo (el .glb vive en public/models/). */
@@ -70,30 +72,69 @@ export function medidasDelModelo(modelUrl: string) {
 
 // ── Recorrido en primera persona ────────────────────────────
 export const RECORRIDO = {
-  alturaOjos: 1.65, // m
+  alturaOjos: 1.6, // m
   velocidad: 1.5, // m/s
   velocidadRapida: 3.5, // m/s con Shift
   /** Distancia mínima a las paredes (el movimiento se limita al rectángulo del interior). */
   margenParedes: 0.4, // m
-  campoVision: 70, // grados
+  campoVision: 40, // grados
+  /** Cuánto gira la mirada por píxel de mouse (radianes). */
+  sensibilidad: 0.0022,
 }
 
 // ── Planta (cámara ortográfica cenital) ─────────────────────
 export const PLANTA = {
-  /** Cuánto aire queda alrededor de la sala al abrir la planta (1 = justo). */
-  margen: 1.18,
+  /** Qué parte del visor ocupa la sala al abrir la planta. Con 0.8, en PROA queda bajo los botones. */
+  ocupa: 0.74,
   zoomMinimo: 2,
   zoomMaximo: 120,
+  /** A qué altura se corta la sala (m). */
+  corte: 1.2,
+  /** Desde qué ángulo entre caras se dibuja una arista (grados). */
+  angulo: 30,
+  papel: '#ffffff',
+  tinta: '#000000',
+  /** Telas y acrílicos: línea punteada más suave. */
+  tintaPanel: '#555555',
+  /** Luces y proyecciones: el único color del plano. */
+  luz: 'var(--naranja)',
+  muro: { grosor: 0.3, linea: 2, relleno: '#ededed' },
 }
 
 // ── Escena ──────────────────────────────────────────────────
 export const ESCENA = {
-  fondo: 'var(--paper)', // el blanco de la web
-  dprMaximo: 1.5,
+  /** Degradé del fondo y distancia de la niebla (en veces el radio de la sala: desde, hasta). */
+  fondo: { arriba: '#fffaf2', abajo: '#b4b4b0' },
+  niebla: [3, 9] as const,
+  dprMaximo: 1.5, // tope de resolución: subirlo exige más a la placa de video
   /** Exposición del tone mapping (subir si se ve oscuro). */
-  exposicion: 1.25,
-  luzHemisferica: 1.3,
-  luzDireccional: 0.55,
+  exposicion: 0.92,
+  /** Luz ambiente suave, sol con sombras y reflejos del entorno. */
+  luzAmbiente: 0.1,
+  luzSol: 3.3,
+  entorno: 0.25,
+  /** De dónde viene el sol (x, y, z). Cuanto más alto y, más cortas las sombras. */
+  sol: [0.45, 1, 0.35] as const,
+  /** Lado del mapa de sombras en píxeles (se calcula una sola vez). */
+  sombras: 2048,
+  /** Cuánto se difumina el borde de las sombras. */
+  difusionSombra: 4,
+  /** Sombra de contacto bajo las piezas. */
+  contacto: { opacity: 0.75, blur: 1.6, far: 1.2, resolution: 1024 },
+  /** Luces puntuales tenues junto a las tiras amarillas. cantidad: 0 = sin ellas. */
+  puntuales: { cantidad: 6, separacion: 3, intensidad: 1.2, alcance: 4 },
+  /** Halo de las luces: solo brilla lo que supera el umbral. */
+  bloom: { fuerza: 0.25, radio: 0.3, umbral: 1.6 },
+  /** Oscurecimiento de las esquinas de la imagen (0 = nada). */
+  vineta: 0.5,
+  /** Debajo de estos cuadros por segundo se apagan solos la oclusión y el bloom. */
+  cuadrosMinimos: 30,
+  /** Oclusión ambiental: oscurece uniones y rincones. activa: false = más liviano. */
+  oclusion: { activa: true, radio: 0.7, intensidad: 1 },
+  /** Piso y paredes que dibuja el visor con el contorno de config/perimetros.ts. */
+  sala: { piso: '#aaa397', paredes: '#f2efe9', zocalo: '#6f6b64', grosorZocalo: 0.25, rugosidadPiso: 0.7, rugosidadParedes: 0.95 },
+  /** Lo que quede a más de esta distancia fuera del contorno no se muestra (m). */
+  margenSueltos: 0.5,
   /**
    * El modelo del CCR viene todo en negro puro (baseColor 0,0,0): con ese
    * color no hay luz ni exposición que lo aclare. Los materiales más oscuros
@@ -101,6 +142,14 @@ export const ESCENA = {
    */
   umbralNegro: 0.08,
   colorSuperficies: 'var(--gris-claro)',
+}
+
+// ── Cómo reflejan los materiales del .glb (el color no se toca) ──
+export const MATERIALES = {
+  metal: { metalness: 0.95, roughness: 0.3, envMapIntensity: 1.1 },
+  vidrio: { roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2 },
+  tela: { roughness: 1, translucidez: 0.04 },
+  luz: { emissiveIntensity: 4 },
 }
 
 // ── Piezas (geometría provisoria) ───────────────────────────
@@ -112,4 +161,19 @@ export const COLORES_VISOR = {
   luz: 'var(--paper)',
   hemisferioSuelo: 'var(--gris-claro)',
   hemisferioCielo: 'var(--paper)',
+}
+
+// ── Vista aérea (la que se ve al abrir) ─────────────────────
+export const AEREA = {
+  campoVision: 36, // grados
+  elevacion: 50, // grados sobre el piso
+  /** Desde dónde se mira: 0 = desde abajo de la planta; 90 = desde la derecha. */
+  giro: 0,
+  /** Cuánto aire queda alrededor (1 = justo). */
+  margen: 1.14,
+  /** Cuánto se puede acercar (m) y hasta dónde bajar la cámara (grados desde el cenit). */
+  distanciaMinima: 4,
+  inclinacionMaxima: 80,
+  /** Duración de la transición entre vistas (s). */
+  transicion: 1.2,
 }

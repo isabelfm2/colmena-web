@@ -1,0 +1,27 @@
+{
+  "colores": {
+    "negro tinta": "#151515",
+    "carbón": "#2B2724",
+    "gris ceniza": "#8C8A84",
+    "gris papel": "#E9E6DE",
+    "hueso": "#EFE9DC",
+    "blanco papel": "#F4F2EC",
+    "ocre sepia": "#B59A6A",
+    "arena": "#D6C7A8",
+    "marrón tabaco": "#5A4638",
+    "terracota apagado": "#A0654A",
+    "rojo brasa": "#B5362B",
+    "rojo activo": "#D8261D",
+    "gris azulado": "#6F7B86",
+    "azul noche": "#2E3B4E",
+    "azul humo": "#A9B7C4",
+    "verde agua apagado": "#8FA79A",
+    "verde oliva": "#6B6B4A",
+    "verde musgo oscuro": "#3F4A3A",
+    "rosa polvo": "#C9A9A0",
+    "mostaza apagado": "#C9A23F",
+    "naranja quemado": "#C4631D",
+    "celeste": "#5DBDD7"
+  },
+  "materiales": {}
+}

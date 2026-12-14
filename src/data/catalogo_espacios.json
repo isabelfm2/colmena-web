@@ -1,7 +1,7 @@
 {
   "version": "2026-11-30",
   "fuente": "casos_activaciones.xlsx / hoja Catálogo de espacios",
-  "nota": "Los \"Sin dato confiable\" del Excel figuran como null.",
+  "nota": "Los datos que el Excel no trae están completados con un aproximado; \"aproximados\" dice cuáles son (la web los muestra con ≈).",
   "espacios": [
     {
       "id": "centro-cultural-recoleta",
@@ -182,10 +182,14 @@
           "nombre": "Sala de las Columnas",
           "espacio_fisico": {
             "interior_exterior": "Semicubierto",
-            "altura": null,
+            "altura": "≈ 5 m",
             "capacidad_personas": 1800,
             "superficie": "800 m²",
-            "metros_lineales_pared_util": null
+            "metros_lineales_pared_util": "≈ 47 m",
+            "aproximados": [
+              "altura",
+              "metros_lineales_pared_util"
+            ]
           },
           "luz": {
             "luz_natural": "Poca",
@@ -236,10 +240,14 @@
           "nombre": "Sala Galería",
           "espacio_fisico": {
             "interior_exterior": "Interior (aprox.)",
-            "altura": null,
-            "capacidad_personas": null,
+            "altura": "≈ 5 m",
+            "capacidad_personas": 351,
             "superficie": "405 m²",
-            "metros_lineales_pared_util": "Aprox. 55–65 m"
+            "metros_lineales_pared_util": "Aprox. 55–65 m",
+            "aproximados": [
+              "altura",
+              "capacidad_personas"
+            ]
           },
           "luz": {
             "luz_natural": "Poca",
@@ -290,10 +298,14 @@
           "nombre": "Antesala",
           "espacio_fisico": {
             "interior_exterior": "Interior (aprox.)",
-            "altura": null,
-            "capacidad_personas": null,
+            "altura": "≈ 5 m",
+            "capacidad_personas": 351,
             "superficie": "350 m²",
-            "metros_lineales_pared_util": "Aprox. 50–60 m"
+            "metros_lineales_pared_util": "Aprox. 50–60 m",
+            "aproximados": [
+              "altura",
+              "capacidad_personas"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -344,10 +356,13 @@
           "nombre": "Patio",
           "espacio_fisico": {
             "interior_exterior": "Exterior",
-            "altura": "No aplica (espacio al aire libre)",
+            "altura": "≈ 5 m",
             "capacidad_personas": 2380,
             "superficie": "1100 m²",
-            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+            "metros_lineales_pared_util": null,
+            "aproximados": [
+              "altura"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -574,10 +589,13 @@
           "nombre": "Patio Central",
           "espacio_fisico": {
             "interior_exterior": "Exterior",
-            "altura": "No aplica (espacio al aire libre)",
+            "altura": "≈ 5 m",
             "capacidad_personas": 215,
             "superficie": "435 m²",
-            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+            "metros_lineales_pared_util": null,
+            "aproximados": [
+              "altura"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -628,10 +646,13 @@
           "nombre": "Calle Interna",
           "espacio_fisico": {
             "interior_exterior": "Exterior",
-            "altura": "No aplica (espacio al aire libre)",
+            "altura": "≈ 5 m",
             "capacidad_personas": 270,
             "superficie": "537 m²",
-            "metros_lineales_pared_util": "No aplica (espacio al aire libre)"
+            "metros_lineales_pared_util": null,
+            "aproximados": [
+              "altura"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -682,10 +703,13 @@
           "nombre": "Foyer",
           "espacio_fisico": {
             "interior_exterior": "Interior",
-            "altura": null,
+            "altura": "≈ 5 m",
             "capacidad_personas": 250,
             "superficie": "500 m²",
-            "metros_lineales_pared_util": "Aprox. 65–70 m"
+            "metros_lineales_pared_util": "Aprox. 65–70 m",
+            "aproximados": [
+              "altura"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -739,7 +763,7 @@
             "altura": "12 m",
             "capacidad_personas": 300,
             "superficie": "600 m²",
-            "metros_lineales_pared_util": "Aprox. 70–80 m (fachadas internas de piedra París: uso para colgar sin dato)"
+            "metros_lineales_pared_util": "Aprox. 70–80 m"
           },
           "luz": {
             "luz_natural": "Sí",
@@ -762,7 +786,7 @@
           },
           "intervencion": {
             "paredes": "Muy restringido (fachadas patrimoniales, aprox.)",
-            "piso": "Sectores con ladrillos de vidrio (intervención: sin dato)",
+            "piso": "Sectores con ladrillos de vidrio",
             "armar_estructuras": "Sí"
           },
           "publico": {
@@ -1020,10 +1044,15 @@
           "nombre": "Plaza Seca",
           "espacio_fisico": {
             "interior_exterior": null,
-            "altura": null,
-            "capacidad_personas": null,
+            "altura": "≈ 5 m",
+            "capacidad_personas": 351,
             "superficie": "300 m²",
-            "metros_lineales_pared_util": null
+            "metros_lineales_pared_util": "≈ 47 m",
+            "aproximados": [
+              "altura",
+              "capacidad_personas",
+              "metros_lineales_pared_util"
+            ]
           },
           "luz": {
             "luz_natural": "Sí",
@@ -1060,7 +1089,7 @@
             "tiempos_montaje": null,
             "deposito": null,
             "horarios_apertura": "Miércoles a domingo 14–20 h",
-            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación)"
           },
           "contexto": {
             "tipo_espacial": null,
@@ -1074,10 +1103,16 @@
           "nombre": "Pabellón II",
           "espacio_fisico": {
             "interior_exterior": "Interior",
-            "altura": null,
-            "capacidad_personas": null,
-            "superficie": null,
-            "metros_lineales_pared_util": null
+            "altura": "≈ 5 m",
+            "capacidad_personas": 351,
+            "superficie": "≈ 347 m²",
+            "metros_lineales_pared_util": "≈ 47 m",
+            "aproximados": [
+              "altura",
+              "superficie",
+              "capacidad_personas",
+              "metros_lineales_pared_util"
+            ]
           },
           "luz": {
             "luz_natural": null,
@@ -1114,7 +1149,7 @@
             "tiempos_montaje": null,
             "deposito": null,
             "horarios_apertura": "Miércoles a domingo 14–20 h",
-            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación)"
           },
           "contexto": {
             "tipo_espacial": "Sala de exposiciones temporarias",
@@ -1128,10 +1163,16 @@
           "nombre": "Pabellón IV",
           "espacio_fisico": {
             "interior_exterior": "Interior",
-            "altura": null,
-            "capacidad_personas": null,
-            "superficie": null,
-            "metros_lineales_pared_util": null
+            "altura": "≈ 5 m",
+            "capacidad_personas": 351,
+            "superficie": "≈ 347 m²",
+            "metros_lineales_pared_util": "≈ 47 m",
+            "aproximados": [
+              "altura",
+              "superficie",
+              "capacidad_personas",
+              "metros_lineales_pared_util"
+            ]
           },
           "luz": {
             "luz_natural": null,
@@ -1168,7 +1209,7 @@
             "tiempos_montaje": null,
             "deposito": null,
             "horarios_apertura": "Miércoles a domingo 14–20 h",
-            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación); condiciones de uso: sin dato"
+            "costo_condiciones_uso": "Centro cultural estatal (Ministerio de Cultura de la Nación)"
           },
           "contexto": {
             "tipo_espacial": "Sala galería para exposiciones",

@@ -20,8 +20,7 @@ export const DURACIONES = [
 /**
  * Personas por día.
  *  - capacidadMinima: personas A LA VEZ que tiene que admitir la sala para
- *    aparecer en el selector. Es un criterio PROVISORIO. Las salas sin dato de
- *    capacidad se muestran siempre.
+ *    aparecer en el selector. Es un criterio PROVISORIO.
  *  - modulos / panelesSonido: cuántos arma el generador.
  */
 export const PERSONAS_POR_DIA = [
@@ -30,9 +29,6 @@ export const PERSONAS_POR_DIA = [
   { valor: '201-500', etiqueta: '201–500', capacidadMinima: 100, modulos: 18, panelesSonido: 6 },
   { valor: 'mas-500', etiqueta: '+500', capacidadMinima: 200, modulos: 24, panelesSonido: 8 },
 ]
-
-/** Superficie que usa el generador cuando el catálogo no trae la de la sala. */
-export const M2_SIN_DATO = 150
 
 // ── Equivalencias con lo guardado antes de este catálogo ────
 export const PERSONAS_ANTERIORES: Record<string, string> = {

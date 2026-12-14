@@ -1,0 +1,35 @@
+/* ─────────────────────────────────────────────────────────────
+   /crear — EL CIERRE DE LOS PASOS
+
+   La grilla se dibuja estirada al alto de su bloque: si ese bloque se acorta,
+   los hexágonos se aplastan. Por eso, para acercar el botón y la franja al
+   texto del paso 04 no se toca ningún alto: el botón sube con "top" y la franja
+   celeste se monta sobre el final del bloque.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Cuánto sube el botón y cuánto se monta la franja. */
+  --sube-boton: 72px;
+  --monta-franja: 104px;
+}
+.crear-cierre {
+  position: relative;
+  top: calc(-1 * var(--sube-boton));
+}
+.crear-franja {
+  position: relative;
+  z-index: 20;
+  margin-top: calc(-1 * var(--monta-franja));
+}
+
+@media (min-width: 768px) {
+  /* En escritorio el paso 04 reserva 110vh (GRILLA_PASOS.altoPaso) y su texto ocupa unos 175px. */
+  :root {
+    --sube-boton: calc(110vh - 103px);
+    --monta-franja: calc(110vh - 39px);
+  }
+
+  /* El paso 04 no queda fijo: si no, el botón le pasaría por encima. */
+  .crear-pasos section:last-of-type .paso-sticky {
+    position: static;
+  }
+}

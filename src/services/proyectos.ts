@@ -13,11 +13,14 @@
 // ─────────────────────────────────────────────────────────────
 
 import { PERSONAS_ANTERIORES, SALAS_ANTERIORES } from '../config/filtros'
+import { salaPorId } from './catalogo'
 import { borrar, escribir, leer, nuevoId } from './storage'
 
 export interface EspacioRespuesta {
   modo: 'catalogo' | 'propio' | ''
-  catalogoId: string
+  /** El espacio del catálogo y las salas elegidas dentro de él (una o más). */
+  espacioId: string
+  salaIds: string[]
   propio: { tipo: string; metros2: string; altura: string; direccion: string }
 }
 
@@ -40,7 +43,8 @@ export const respuestasVacias = (): Respuestas => ({
   visitantes: '',
   espacio: {
     modo: '',
-    catalogoId: '',
+    espacioId: '',
+    salaIds: [],
     propio: { tipo: '', metros2: '', altura: '', direccion: '' },
   },
 })
@@ -93,14 +97,17 @@ export function leerBorrador(): Borrador | null {
 /** Completa lo que falte y traduce ids viejos, si el esquema cambió desde que se guardó. */
 function actualizarRespuestas(r: Partial<Respuestas>): Respuestas {
   const base = respuestasVacias()
-  const espacio = { ...base.espacio, ...r.espacio }
+  const { catalogoId, ...espacio } = { ...base.espacio, ...r.espacio } as EspacioRespuesta & { catalogoId?: string }
+  // Lo guardado antes de poder elegir varias salas traía una sola, en "catalogoId".
+  const salaIds = (espacio.salaIds.length ? espacio.salaIds : catalogoId ? [catalogoId] : []).map((id) => SALAS_ANTERIORES[id] ?? id)
   return {
     ...base,
     ...r,
     visitantes: PERSONAS_ANTERIORES[r.visitantes ?? ''] ?? r.visitantes ?? '',
     espacio: {
       ...espacio,
-      catalogoId: SALAS_ANTERIORES[espacio.catalogoId] ?? espacio.catalogoId,
+      salaIds,
+      espacioId: espacio.espacioId || salaPorId(salaIds[0])?.espacioId || '',
       propio: { ...base.espacio.propio, ...r.espacio?.propio },
     },
   }

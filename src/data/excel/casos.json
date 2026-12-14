@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "C01",
+    "familia": "migratoria",
+    "espacio": "Centro Cultural Recoleta",
+    "sala": "Sala 4 + Sala 3",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Inmigración en lo cotidiano",
+    "concepto": "Una experiencia lúdica y reflexiva que descubre cuánto de la inmigración sigue vivo en lo cotidiano argentino: lo que comemos, cómo hablamos y las historias de cada familia.",
+    "propuesta": "Terminal de llegada: una serie de puestos a lo largo del pasillo, como una terminal de llegada. En cada uno hay una palabra, un plato o un objeto de origen inmigrante que se descubre al tocar o acercarse, acompañado de un registro documental (foto, documento de llegada, receta). Al final, una pregunta: «¿Qué llegó a tu familia desde otro lugar?». Las respuestas quedan en una pared de tarjetas. Sensorial + espacial, con capa documental.",
+    "paleta": [
+      "hueso",
+      "arena",
+      "terracota apagado",
+      "azul humo"
+    ],
+    "materiales": [
+      "madera clara",
+      "vinilo mate",
+      "papel"
+    ],
+    "recursos": [
+      "puestos a lo largo del pasillo como terminal de llegada",
+      "palabras, platos y objetos que se revelan al tocar o acercarse",
+      "registro documental en cada puesto",
+      "pared de tarjetas con respuestas"
+    ],
+    "kitBase": "8 paneles (4 muro, 4 gráfica) + 4 nexos en ángulo + 4 vitrinas pequeñas (objetos y platos de cada puesto)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C02",
+    "familia": "civica",
+    "espacio": "Palacio Libertad",
+    "sala": "205 + 206 + Sala Inmersiva",
+    "duracion": "4 a 6 meses",
+    "personas": "101–200 (estimado)",
+    "tema": "50 años de la última dictadura",
+    "concepto": "Una experiencia inmersiva que propone recorrer la memoria de la última dictadura a partir de historias individuales, documentos y voces que se revelan progresivamente en el espacio.",
+    "propuesta": "Una sala con cápsulas individuales o para dos personas, repartidas por el espacio. Cuando alguien entra, se activa un sonido: un testimonio, una voz, un registro de época o un paisaje sonoro. Cada cápsula tiene un contenido distinto y dura unos pocos minutos, y no hay orden obligatorio. Adentro hay luz tenue y aislamiento acústico, así que la escucha es íntima y cada quien está con lo que oye. Lo que sucede afuera depende de las cápsulas ocupadas, así la experiencia individual se vuelve colectiva sin perder la intimidad. Instalación sensorial. Cada cápsula ocupada suma una voz o un sonido a una capa sonora suave en el resto de la sala. Con pocas cápsulas se oye un susurro y con muchas se arma una trama de voces. Los visitantes ven el resultado de lo que están haciendo los demás.",
+    "paleta": [
+      "negro tinta",
+      "carbón",
+      "hueso",
+      "naranja quemado"
+    ],
+    "materiales": [
+      "fieltro / tela acústica",
+      "tela fina",
+      "acero oscuro / chapa perforada"
+    ],
+    "recursos": [
+      "cápsulas individuales o para dos con aislamiento acústico",
+      "sensor de presencia que activa el sonido",
+      "luz tenue interior",
+      "capa sonora que crece con la ocupación"
+    ],
+    "kitBase": "6 paneles (4 muro, 2 gráfica) + 2 nexos en Y + 2 nexos rectos (ingreso con aviso y divisores entre cápsulas)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C03",
+    "familia": "civica",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón II + Pabellón IV",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Holocausto y responsabilidad hoy",
+    "concepto": "Una experiencia íntima y reflexiva que acerca la memoria del Holocausto a las nuevas generaciones, para pensar qué significa hoy la responsabilidad frente a la discriminación y el odio.",
+    "propuesta": "Una sala con proyección en 360°, luz y sonido envolventes, donde la experiencia se siente más que se explica. No hay texto ni información explícita: el contenido son imágenes abstractas y texturas, como luz que entra y se apaga, sombras, superficies, respiraciones, voces lejanas y ritmos que cambian de intensidad. La sala pasa por momentos de calma y de tensión que llevan al visitante de la contemplación a la incomodidad controlada, y termina en una calma sostenida antes de salir. Las sesiones son cortas y se repiten a lo largo del día, así que el público entra por turnos y de a grupos medianos. Instalación sensorial con recurso audiovisual.",
+    "paleta": [
+      "negro tinta",
+      "carbón",
+      "gris ceniza",
+      "azul humo"
+    ],
+    "materiales": [
+      "tela fina",
+      "fieltro / tela acústica",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "proyección envolvente 360°",
+      "sonido envolvente con cambios de intensidad",
+      "luz que pasa de la calma a la tensión",
+      "sesiones cortas por turnos"
+    ],
+    "kitBase": "4 paneles (2 muro, 2 gráfica) + 1 nexo en ángulo + 2 nexos rectos (antesala de aviso y espera)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C04",
+    "familia": "artistica",
+    "espacio": "Centro Cultural Recoleta",
+    "sala": "Sala cronopios + Sala 4 + Sala 3",
+    "duracion": "1 a 3 meses",
+    "personas": "201–500 (estimado)",
+    "tema": "El tango como patrimonio vivo",
+    "concepto": "Una experiencia lúdica y emotiva que invita a sentir el tango como algo vivo: su música, su baile y su historia popular, que siguen cambiando hoy.",
+    "propuesta": "Un sector del patio o de una sala con el piso interactivo. Al pisar, cada paso activa luz y música, y la pista se llena de rastros luminosos a medida que la gente camina, baila o juega. Cuanta más gente hay, más capas de música se suman y más rico se vuelve el dibujo en el piso. No hace falta saber bailar ni seguir un orden: se entra, se juega y se sale. Entran muchas personas a la vez, sin turnos. Instalación sensorial interactiva con recurso audiovisual.",
+    "paleta": [
+      "negro tinta",
+      "rojo activo",
+      "naranja quemado",
+      "hueso"
+    ],
+    "materiales": [
+      "acrílico o vidrio traslúcido",
+      "vinilo mate",
+      "acero oscuro / chapa perforada"
+    ],
+    "recursos": [
+      "piso interactivo que responde a los pasos",
+      "luz y música que se activan al pisar",
+      "capas de música que se suman con la cantidad de gente"
+    ],
+    "kitBase": "4 paneles (2 gráfica, 2 acrílico) + 2 nexos en ángulo (borde de la pista e información)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C07",
+    "familia": "civica",
+    "espacio": "Palacio Libertad",
+    "sala": "205 + 206",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "El voto femenino",
+    "concepto": "Una experiencia crítica y emotiva que repasa la conquista del voto femenino, para pensar qué significa participar hoy.",
+    "propuesta": "Una sala a media luz con cabinas de votación de tela o acrílico translúcido, iluminadas desde adentro. Desde afuera solo se ven las siluetas de quienes están adentro, así que el resto de la sala se llena de sombras en movimiento. Al entrar a una cabina se cierra la cortina y se activa una experiencia audiovisual breve: archivo en movimiento, fotografías y voces de mujeres de la época sobre las superficies translúcidas. Cada cabina cuenta una mirada distinta, sin orden obligatorio, y entran de a una o dos personas. Intervención espacial con recurso audiovisual.",
+    "paleta": [
+      "azul noche",
+      "hueso",
+      "rosa polvo",
+      "celeste"
+    ],
+    "materiales": [
+      "tela fina",
+      "acrílico o vidrio traslúcido",
+      "acero oscuro / chapa perforada"
+    ],
+    "recursos": [
+      "cabinas de votación translúcidas iluminadas desde adentro",
+      "cortina que activa una experiencia audiovisual breve",
+      "siluetas que llenan la sala de sombras en movimiento"
+    ],
+    "kitBase": "12 paneles acrílico + 4 nexos en Y + 4 nexos en ángulo (4 cabinas de 3 paneles)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C08",
+    "familia": "civica",
+    "espacio": "Museo de Arte Moderno",
+    "sala": "Sala C + Sala D",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Una familia escondida",
+    "concepto": "Una experiencia íntima y reflexiva que invita a escuchar cómo era vivir escondidos en la casa de atrás, y a descubrir la palabra escrita como la forma en que esa memoria sobrevivió.",
+    "propuesta": "Antes de entrar hay un pasillo angosto que funciona como umbral. En la pared están escritas las reglas que la familia tenía que cumplir para no ser descubierta: durante el horario de trabajo se habla en voz baja, se camina despacio, se usa el agua lo menos posible. El piso es blando y amortigua los pasos, y sin que nadie lo pida, el visitante empieza a bajar la voz. Al final del pasillo, una biblioteca giratoria se abre como puerta y da paso a la sala, como la que escondía la entrada al anexo. Adentro es una sala pequeña y oscura, donde la luz entra tenue por rejillas, como en un cuarto oscurecido. Un sonido envolvente y espacializado guía por lo que era un día en la casa de atrás: el despertador temprano, el agua que se calienta y los turnos para el baño; el silencio desde las ocho y media, cuando llegan los trabajadores del depósito; el mediodía, cuando suben quienes los ayudaban a comer y se escucha la radio; y las cinco y media, cuando la oficina cierra y por fin se puede volver a moverse. La luz de las rejillas cambia con la hora del día que se escucha. Termina en silencio, con la luz apagándose despacio, antes de salir. Entran pocas personas a la vez, por turnos. Instalación sensorial con recurso audiovisual.",
+    "paleta": [
+      "negro tinta",
+      "carbón",
+      "marrón tabaco",
+      "ocre sepia",
+      "naranja quemado"
+    ],
+    "materiales": [
+      "fieltro / tela acústica",
+      "madera clara",
+      "acero oscuro / chapa perforada",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "pasillo umbral con las reglas escritas y piso blando",
+      "biblioteca giratoria como puerta",
+      "rejillas de luz tenue que cambian con la hora",
+      "sonido envolvente espacializado de un día en el anexo"
+    ],
+    "kitBase": "10 paneles (8 muro, 2 gráfica con las reglas) + 8 nexos rectos + 1 nexo en ángulo (pasillo angosto de umbral)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C09",
+    "familia": "artistica",
+    "espacio": "Ciudad Cultural Konex",
+    "sala": "Sala Galería + Antesala",
+    "duracion": "1 semana",
+    "personas": "201–500 (estimado)",
+    "tema": "Rock nacional entre generaciones",
+    "concepto": "Una experiencia emotiva y experimental que recorre el rock nacional como banda sonora compartida entre generaciones.",
+    "propuesta": "Un recorrido por décadas del rock nacional armado en estaciones, como camarines de un recital. En cada una hay un parlante, fotos de recitales en gran formato y afiches y entradas de época. Al entrar a cada estación suenan fragmentos de canciones de esa década, y el recorrido completo se escucha como una banda sonora que cambia con el paso. Instalación sensorial.",
+    "paleta": [
+      "negro tinta",
+      "rojo activo",
+      "mostaza apagado",
+      "carbón"
+    ],
+    "materiales": [
+      "acero oscuro / chapa perforada",
+      "vinilo mate",
+      "madera clara"
+    ],
+    "recursos": [
+      "estaciones por década con parlante",
+      "fotos de recitales en gran formato",
+      "afiches y entradas de época"
+    ],
+    "kitBase": "15 paneles (10 gráfica, 5 muro) + 5 nexos en Y (5 estaciones por década) + 2 vitrinas medianas (entradas y afiches)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C10",
+    "familia": "migratoria",
+    "espacio": "PROA",
+    "sala": "Sala 1 + Sala 2 + Sala 3",
+    "duracion": "1 a 3 meses",
+    "personas": "201–500 (estimado)",
+    "tema": "Inmigración italiana en La Boca",
+    "concepto": "Un recorrido que muestra cómo la inmigración italiana sigue presente en las casas, los oficios y la vida cotidiana de La Boca.",
+    "propuesta": "La sala se organiza como el patio de un conventillo: paneles que forman habitaciones abiertas alrededor de un centro común. Cada habitación tiene objetos cotidianos, fotos de familias y relatos de quienes vivieron ahí; algunas telas y objetos de uso se pueden tocar. Se recorre entrando y saliendo de cada habitación, como en una casa compartida. Intervención espacial.",
+    "paleta": [
+      "terracota apagado",
+      "celeste",
+      "mostaza apagado",
+      "rojo brasa"
+    ],
+    "materiales": [
+      "acero oscuro / chapa perforada",
+      "madera clara",
+      "tela fina"
+    ],
+    "recursos": [
+      "habitaciones abiertas alrededor de un patio común",
+      "objetos cotidianos para tocar",
+      "fotos y relatos de familias"
+    ],
+    "kitBase": "16 paneles (12 muro, 4 gráfica) + 4 nexos en Y + 4 nexos en ángulo (4 habitaciones alrededor del patio) + 2 vitrinas pequeñas (objetos frágiles)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C11",
+    "familia": "artistica",
+    "espacio": "Museo de Arte Moderno",
+    "sala": "Sala D + Sala E + Sala F",
+    "duracion": "4 a 6 meses",
+    "personas": "101–200 (estimado)",
+    "tema": "Historia de la facultad de diseño",
+    "concepto": "El diseño argentino contado desde sus aulas: lo que se enseñó, se aprendió y se produjo a lo largo del tiempo.",
+    "propuesta": "La sala se arma como un taller de diseño, con tableros, maquetas y láminas de distintas épocas colgadas como en una entrega. Al recorrer se ve cómo cambiaron las herramientas, del tablero y la regla T a la computadora, y cómo cambiaron los temas que se enseñaban. Exposición efímera documental.",
+    "paleta": [
+      "blanco papel",
+      "gris papel",
+      "carbón",
+      "mostaza apagado"
+    ],
+    "materiales": [
+      "madera clara",
+      "papel",
+      "acrílico o vidrio traslúcido"
+    ],
+    "recursos": [
+      "tableros y reglas T",
+      "maquetas y láminas de distintas épocas",
+      "línea de herramientas del tablero a la computadora"
+    ],
+    "kitBase": "12 paneles (8 gráfica, 4 muro) + 8 nexos rectos + 2 nexos en ángulo + 2 vitrinas grandes (maquetas) + 2 vitrinas pequeñas (herramientas de dibujo)",
+    "dimensiones": [
+      "Visual",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C26",
+    "familia": "civica",
+    "espacio": "Museo de Arte Moderno",
+    "sala": "Sala D",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Cartas durante la dictadura",
+    "concepto": "Una experiencia íntima sobre la espera: lo que se escribía, lo que se callaba y lo que nunca llegó.",
+    "propuesta": "Una sala en penumbra con sobres colgados de hilos a la altura de los ojos. Cada sobre tiene impreso un fragmento de carta reproducido con autorización, y al acercarse se escucha una voz que lo lee en voz baja. Al fondo, un escritorio con una lámpara y papel en blanco. Instalación sensorial con capa documental.",
+    "paleta": [
+      "hueso",
+      "ocre sepia",
+      "marrón tabaco",
+      "carbón"
+    ],
+    "materiales": [
+      "papel",
+      "hilo o cuerda fina",
+      "madera clara"
+    ],
+    "recursos": [
+      "sobres colgados de hilos",
+      "lectura en voz baja activada por presencia",
+      "escritorio con lámpara"
+    ],
+    "kitBase": "4 paneles muro + 2 nexos en ángulo (fondo oscuro) + 1 vitrina mediana sin cúpula (escritorio con lámpara)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C27",
+    "familia": "civica",
+    "espacio": "Centro Cultural Recoleta",
+    "sala": "Sala 4",
+    "duracion": "Menos de 1 mes",
+    "personas": "51–100 (estimado)",
+    "tema": "Estudiantes desaparecidos",
+    "concepto": "Mirar a quienes tenían la misma edad que los visitantes, para pensar la escuela como lugar de memoria.",
+    "propuesta": "Pupitres reales ordenados como un aula. Sobre cada pupitre hay una carpeta con la historia de un estudiante: sus materias, sus fotos, lo que le gustaba. Algunos bancos quedan vacíos con solo el nombre. Exposición efímera con capa documental.",
+    "paleta": [
+      "verde musgo oscuro",
+      "hueso",
+      "marrón tabaco"
+    ],
+    "materiales": [
+      "madera clara",
+      "papel"
+    ],
+    "recursos": [
+      "pupitres ordenados como aula",
+      "carpetas con historias de vida",
+      "bancos vacíos con nombre"
+    ],
+    "kitBase": "6 paneles gráfica + 5 nexos rectos (marco del aula) + 2 vitrinas pequeñas (objetos escolares)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C28",
+    "familia": "artistica",
+    "espacio": "PROA",
+    "sala": "Sala 1 + Sala 2",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Arte y dictadura",
+    "concepto": "Mostrar cómo el arte encontró formas de nombrar lo que no se podía decir.",
+    "propuesta": "Una primera sala con muros blancos donde las obras aparecen tachadas o cubiertas por velos de tela, como evocando la censura; al acercarse, una luz deja ver lo que hay detrás. Intervención espacial.",
+    "paleta": [
+      "blanco papel",
+      "gris papel",
+      "negro tinta",
+      "rojo brasa"
+    ],
+    "materiales": [
+      "tela fina",
+      "acrílico o vidrio traslúcido",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "obras cubiertas por velos",
+      "luz que revela al acercarse"
+    ],
+    "kitBase": "8 paneles muro + 5 nexos rectos + 2 nexos en ángulo (muros para las obras con velo)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C29",
+    "familia": "civica",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón II",
+    "duracion": "4 a 6 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Infancias en el Holocausto",
+    "concepto": "Acercar el Holocausto desde lo pequeño y cotidiano: lo que hacían los chicos.",
+    "propuesta": "Vitrinas bajas a la altura de un niño, con reproducciones de juguetes, cuadernos y dibujos. Cada vitrina tiene una tarjeta con la historia del objeto y de quién lo tuvo. Exposición efímera documental.",
+    "paleta": [
+      "hueso",
+      "rosa polvo",
+      "ocre sepia",
+      "gris ceniza"
+    ],
+    "materiales": [
+      "acrílico o vidrio traslúcido",
+      "madera clara",
+      "papel"
+    ],
+    "recursos": [
+      "vitrinas bajas a altura de niño",
+      "reproducciones de juguetes y cuadernos",
+      "tarjetas con historias"
+    ],
+    "kitBase": "6 vitrinas pequeñas + 4 paneles gráfica + 2 nexos en ángulo",
+    "dimensiones": [
+      "Visual"
+    ]
+  },
+  {
+    "id": "C30",
+    "familia": "civica",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón IV",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Discriminación y antisemitismo hoy",
+    "concepto": "Unir el pasado con el presente: cómo empieza la discriminación y qué podemos hacer.",
+    "propuesta": "Un pasillo de paneles que muestra, paso a paso, cómo se fueron quitando derechos a las personas judías en la Europa de los años treinta, con documentos de época. Al final, un espejo con la pregunta \"¿Y hoy?\". Exposición efímera documental.",
+    "paleta": [
+      "gris ceniza",
+      "carbón",
+      "blanco papel",
+      "rojo brasa"
+    ],
+    "materiales": [
+      "vinilo mate",
+      "papel",
+      "espejo / superficie reflectante"
+    ],
+    "recursos": [
+      "pasillo de paneles cronológicos",
+      "espejo final con pregunta"
+    ],
+    "kitBase": "14 paneles (10 gráfica, 4 muro) + 12 nexos rectos + 2 nexos en ángulo (pasillo cronológico)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C31",
+    "familia": "migratoria",
+    "espacio": "Usina del Arte",
+    "sala": "Foyer",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Valijas de la inmigración",
+    "concepto": "Cada valija guarda un viaje: lo que se lleva cuando hay que irse.",
+    "propuesta": "Valijas antiguas abiertas sobre tarimas, cada una con objetos, fotos y cartas prestadas por familias del barrio. Algunas se pueden tocar. Exposición efímera con capa documental.",
+    "paleta": [
+      "marrón tabaco",
+      "ocre sepia",
+      "terracota apagado",
+      "hueso"
+    ],
+    "materiales": [
+      "madera clara",
+      "papel",
+      "tela fina"
+    ],
+    "recursos": [
+      "valijas abiertas sobre tarimas",
+      "objetos prestados por familias"
+    ],
+    "kitBase": "4 vitrinas grandes sin cúpula (tarimas para las valijas) + 4 vitrinas pequeñas (objetos frágiles) + 4 paneles gráfica + 2 nexos rectos",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C32",
+    "familia": "migratoria",
+    "espacio": "Palacio Libertad",
+    "sala": "206",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "El tren y el pueblo",
+    "concepto": "El pueblo contado desde la estación: quiénes bajaron del tren y qué fundaron.",
+    "propuesta": "Un andén evocado con un banco de madera y paneles como carteles de estación, cada uno con una familia fundadora, fotos y documentos del archivo municipal. Exposición efímera documental.",
+    "paleta": [
+      "arena",
+      "verde oliva",
+      "marrón tabaco",
+      "hueso"
+    ],
+    "materiales": [
+      "madera clara",
+      "vinilo mate",
+      "papel"
+    ],
+    "recursos": [
+      "banco de andén",
+      "paneles como carteles de estación",
+      "fotos de archivo"
+    ],
+    "kitBase": "6 paneles gráfica (carteles de estación) + 5 nexos rectos + 2 vitrinas pequeñas (documentos de archivo)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C33",
+    "familia": "migratoria",
+    "espacio": "Ciudad Cultural Konex",
+    "sala": "Sala de las Columnas",
+    "duracion": "1 semana",
+    "personas": "Más de 500 (estimado)",
+    "tema": "De dónde venimos",
+    "concepto": "Que cada familia vea su historia como parte de la historia de todos.",
+    "propuesta": "Un gran mapamundi en el piso de la sala donde cada familia pega un hilo desde su lugar de origen hasta la escuela. Con los días se arma una trama de recorridos. Intervención participativa.",
+    "paleta": [
+      "celeste",
+      "mostaza apagado",
+      "terracota apagado",
+      "blanco papel"
+    ],
+    "materiales": [
+      "vinilo mate",
+      "hilo o cuerda fina"
+    ],
+    "recursos": [
+      "mapamundi en el piso",
+      "hilos desde cada origen"
+    ],
+    "kitBase": "4 paneles gráfica + 2 nexos en ángulo (bordes del mapa con instrucciones)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C34",
+    "familia": "civica",
+    "espacio": "Palacio Libertad",
+    "sala": "205 + 206",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Malvinas: cartas y objetos",
+    "concepto": "La guerra contada desde lo íntimo: lo que se escribía entre el frente y la casa.",
+    "propuesta": "Una sala con vitrinas de objetos personales prestados por veteranos y familias, con fichas que cuentan de quién eran. Exposición efímera documental.",
+    "paleta": [
+      "verde oliva",
+      "arena",
+      "hueso",
+      "carbón"
+    ],
+    "materiales": [
+      "madera clara",
+      "acrílico o vidrio traslúcido",
+      "papel"
+    ],
+    "recursos": [
+      "vitrinas con objetos prestados",
+      "fichas biográficas"
+    ],
+    "kitBase": "8 vitrinas medianas + 6 paneles gráfica + 3 nexos en Y",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C35",
+    "familia": "civica",
+    "espacio": "Usina del Arte",
+    "sala": "Salón Mayor",
+    "duracion": "Menos de 1 mes",
+    "personas": "101–200 (estimado)",
+    "tema": "Malvinas en el aula",
+    "concepto": "Conocer las islas y escuchar a quienes estuvieron, desde la propia escuela.",
+    "propuesta": "Una maqueta grande del archipiélago construida por estudiantes del taller, con relieve y referencias geográficas, rodeada de paneles sobre la historia del reclamo de soberanía. Exposición efímera.",
+    "paleta": [
+      "celeste",
+      "blanco papel",
+      "gris azulado",
+      "verde musgo oscuro"
+    ],
+    "materiales": [
+      "madera clara",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "maqueta grande del archipiélago",
+      "paneles históricos"
+    ],
+    "kitBase": "1 vitrina grande (maqueta) + 10 paneles gráfica + 5 nexos rectos + 4 nexos en ángulo (rodean la maqueta)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C36",
+    "familia": "civica",
+    "espacio": "Ciudad Cultural Konex",
+    "sala": "Sala de las Columnas",
+    "duracion": "1 semana",
+    "personas": "Más de 500 (estimado)",
+    "tema": "Vigilia de Malvinas",
+    "concepto": "Velar juntos: una noche de luz y silencio para recordar.",
+    "propuesta": "Columnas de tela fina colgadas desde el techo, una por cada nombre de caído de la ciudad, iluminadas desde abajo con luz cálida. Se recorre en silencio. Instalación sensorial.",
+    "paleta": [
+      "azul noche",
+      "naranja quemado",
+      "hueso"
+    ],
+    "materiales": [
+      "tela fina",
+      "hilo o cuerda fina"
+    ],
+    "recursos": [
+      "columnas de tela colgadas con nombres",
+      "luz cálida desde abajo"
+    ],
+    "kitBase": "4 paneles gráfica + 2 nexos en ángulo (ingreso con nombres y contexto)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C38",
+    "familia": "civica",
+    "espacio": "Usina del Arte",
+    "sala": "Salón Mayor",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "La fábrica que cerró",
+    "concepto": "Escuchar el barrio cuando la fábrica todavía sonaba.",
+    "propuesta": "Herramientas y uniformes prestados por ex trabajadores sobre mesas de madera, con fichas escritas por ellos mismos. Exposición efímera documental.",
+    "paleta": [
+      "gris azulado",
+      "marrón tabaco",
+      "ocre sepia",
+      "carbón"
+    ],
+    "materiales": [
+      "madera clara",
+      "acero oscuro / chapa perforada",
+      "papel"
+    ],
+    "recursos": [
+      "mesas con herramientas y uniformes",
+      "fichas escritas por ex trabajadores"
+    ],
+    "kitBase": "3 vitrinas grandes sin cúpula (mesas de herramientas) + 2 vitrinas medianas (uniformes) + 4 paneles gráfica + 3 nexos rectos",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C40",
+    "familia": "artistica",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón IV",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Murales perdidos del barrio",
+    "concepto": "Devolverle al barrio las paredes que pintó y que el tiempo borró.",
+    "propuesta": "Proyecciones a escala real de fotos de murales desaparecidos sobre las paredes de la galería, que cambian lentamente. Instalación audiovisual.",
+    "paleta": [
+      "rojo activo",
+      "mostaza apagado",
+      "celeste",
+      "carbón"
+    ],
+    "materiales": [
+      "vinilo mate",
+      "acrílico o vidrio traslúcido"
+    ],
+    "recursos": [
+      "proyecciones de murales a escala real"
+    ],
+    "kitBase": "2 paneles gráfica + 1 nexo recto (fichas de cada mural)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C43",
+    "familia": "civica",
+    "espacio": "Museo de Arte Moderno",
+    "sala": "Sala C",
+    "duracion": "4 a 6 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Identidad y restitución de nietos",
+    "concepto": "La identidad como algo que se busca y se reconstruye.",
+    "propuesta": "Un espejo grande partido en piezas, con una luz que lo recorre; al pasar frente a él se escucha un testimonio de alguien que recuperó su identidad. Instalación sensorial.",
+    "paleta": [
+      "carbón",
+      "gris ceniza",
+      "celeste"
+    ],
+    "materiales": [
+      "espejo / superficie reflectante",
+      "fieltro / tela acústica"
+    ],
+    "recursos": [
+      "espejo partido",
+      "testimonio activado por presencia"
+    ],
+    "kitBase": "6 paneles muro + 3 nexos rectos + 2 nexos en ángulo (recinto oscuro frente al espejo)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C44",
+    "familia": "migratoria",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón II + Pabellón IV",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Exilios",
+    "concepto": "Estar lejos sin haber elegido irse.",
+    "propuesta": "Un pasillo largo con pasaportes, pasajes y cartas reproducidos sobre paneles de acrílico, que se va estrechando como un viaje sin vuelta. Exposición efímera documental.",
+    "paleta": [
+      "azul humo",
+      "gris papel",
+      "ocre sepia"
+    ],
+    "materiales": [
+      "acrílico o vidrio traslúcido",
+      "papel",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "pasillo que se estrecha",
+      "documentos de viaje en acrílico"
+    ],
+    "kitBase": "16 paneles (10 acrílico, 6 muro) + 12 nexos rectos + 2 nexos en ángulo (pasillo que se estrecha)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C45",
+    "familia": "civica",
+    "espacio": "PROA",
+    "sala": "Sala 2",
+    "duracion": "4 a 6 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Mujeres trabajadoras textiles",
+    "concepto": "Las manos que cosieron la historia de la ciudad.",
+    "propuesta": "Telas colgadas del techo en largas tiras, con fotos de obreras impresas sobre ellas, formando un bosque textil que se recorre. Intervención espacial.",
+    "paleta": [
+      "rosa polvo",
+      "hueso",
+      "gris papel",
+      "rojo brasa"
+    ],
+    "materiales": [
+      "tela fina",
+      "hilo o cuerda fina"
+    ],
+    "recursos": [
+      "bosque de tiras de tela con fotos impresas"
+    ],
+    "kitBase": "3 paneles gráfica + 1 nexo en Y (estación de introducción)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C47",
+    "familia": "artistica",
+    "espacio": "Palacio Libertad",
+    "sala": "Sala Inmersiva",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Canciones prohibidas",
+    "concepto": "Escuchar lo que no se podía escuchar.",
+    "propuesta": "Cabinas de escucha individuales donde se pasan fragmentos de canciones que fueron censuradas, junto con el documento que las prohibía. Instalación sensorial con capa documental.",
+    "paleta": [
+      "negro tinta",
+      "rojo activo",
+      "gris ceniza"
+    ],
+    "materiales": [
+      "fieltro / tela acústica",
+      "madera clara",
+      "papel"
+    ],
+    "recursos": [
+      "cabinas de escucha individuales",
+      "documentos de censura"
+    ],
+    "kitBase": "12 paneles muro + 4 nexos en Y + 4 nexos en ángulo (4 cabinas) + 4 vitrinas pequeñas (documentos de censura)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C48",
+    "familia": "civica",
+    "espacio": "Palacio Libertad",
+    "sala": "205 + 206",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "La ampliación del voto",
+    "concepto": "Votar fue una conquista: quiénes podían, quiénes no y cómo cambió.",
+    "propuesta": "Una línea de tiempo de piezas autoportantes con las leyes que ampliaron el voto, cada una con documentos y fotos de época. Exposición efímera documental.",
+    "paleta": [
+      "celeste",
+      "blanco papel",
+      "azul noche"
+    ],
+    "materiales": [
+      "madera clara",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "línea de tiempo autoportante"
+    ],
+    "kitBase": "12 paneles gráfica + 10 nexos rectos + 1 nexo en ángulo + 3 vitrinas pequeñas (documentos)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C49",
+    "familia": "civica",
+    "espacio": "Centro Cultural Recoleta",
+    "sala": "Sala cronopios",
+    "duracion": "1 a 3 meses",
+    "personas": "101–200 (estimado)",
+    "tema": "Pañuelos de Madres y Abuelas",
+    "concepto": "La ronda que no se detuvo: buscar caminando.",
+    "propuesta": "Cientos de pañuelos blancos de tela colgando del techo a distintas alturas, que se mueven con el aire; se camina entre ellos en círculo, como en la ronda. Instalación sensorial.",
+    "paleta": [
+      "blanco papel",
+      "hueso",
+      "celeste"
+    ],
+    "materiales": [
+      "tela fina",
+      "hilo o cuerda fina"
+    ],
+    "recursos": [
+      "pañuelos de tela colgados a distintas alturas",
+      "recorrido circular"
+    ],
+    "kitBase": "6 paneles gráfica + 3 nexos en ángulo (borde exterior de la ronda con contexto)",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C50",
+    "familia": "migratoria",
+    "espacio": "PROA",
+    "sala": "Sala 3",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Lenguas que se perdieron",
+    "concepto": "Escuchar cómo sonaban las casas de nuestros abuelos.",
+    "propuesta": "Teléfonos antiguos sobre mesitas; al levantar el tubo se escucha a alguien decir palabras y frases en idiomas de origen, con su traducción escrita al lado. Instalación sensorial.",
+    "paleta": [
+      "marrón tabaco",
+      "ocre sepia",
+      "hueso",
+      "verde oliva"
+    ],
+    "materiales": [
+      "madera clara",
+      "papel"
+    ],
+    "recursos": [
+      "teléfonos antiguos con audios en idiomas de origen"
+    ],
+    "kitBase": "6 vitrinas pequeñas sin cúpula (mesitas para los teléfonos) + 3 paneles gráfica + 1 nexo en Y",
+    "dimensiones": [
+      "Sonora",
+      "Visual",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C57",
+    "familia": "artistica",
+    "espacio": "Usina del Arte",
+    "sala": "Calle Interna + Patio Central",
+    "duracion": "1 semana",
+    "personas": "201–500 (estimado)",
+    "tema": "Murgas y carnaval",
+    "concepto": "La calle como escenario: el carnaval que se recuerda bailando.",
+    "propuesta": "Un corso a lo largo de la calle con paneles que muestran trajes, estandartes y fotos de murgas de distintas épocas, y un tramo con bombos para que el público toque. Intervención espacial.",
+    "paleta": [
+      "rojo activo",
+      "mostaza apagado",
+      "celeste",
+      "negro tinta"
+    ],
+    "materiales": [
+      "tela fina",
+      "vinilo mate",
+      "madera clara"
+    ],
+    "recursos": [
+      "corso de paneles con trajes y fotos",
+      "tramo de bombos para tocar"
+    ],
+    "kitBase": "14 paneles (10 gráfica, 4 acrílico) + 12 nexos rectos + 2 vitrinas grandes (trajes de época)",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C60",
+    "familia": "migratoria",
+    "espacio": "Centro Cultural Borges",
+    "sala": "Pabellón IV",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Semillas que viajaron",
+    "concepto": "Lo que se planta también es memoria: huertas que cruzaron océanos.",
+    "propuesta": "Frascos de semillas en vitrinas, cada uno con la historia de la familia que las trajo y del lugar donde se sembraron, y macetas con plantas aromáticas para oler. Exposición efímera sensorial.",
+    "paleta": [
+      "verde oliva",
+      "terracota apagado",
+      "arena",
+      "hueso"
+    ],
+    "materiales": [
+      "acrílico o vidrio traslúcido",
+      "madera clara",
+      "papel"
+    ],
+    "recursos": [
+      "frascos de semillas con historias",
+      "macetas aromáticas para oler"
+    ],
+    "kitBase": "5 vitrinas pequeñas (frascos de semillas) + 1 vitrina mediana (macetas aromáticas) + 3 paneles gráfica + 1 nexo en Y",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil"
+    ]
+  },
+  {
+    "id": "C61",
+    "familia": "migratoria",
+    "espacio": "Espacio propio",
+    "sala": "No aplica: espacio propio",
+    "duracion": "1 a 3 meses",
+    "personas": "26–50 (estimado)",
+    "tema": "Oficios migrantes del barrio",
+    "concepto": "Las manos que trabajaron el barrio: lo que se aprendió en un oficio y se sigue enseñando.",
+    "propuesta": "Un taller abierto armado con paneles como mostradores de distintos oficios. En cada uno hay herramientas prestadas por familias del barrio, una ficha con quién la usaba y de dónde llegó, y una foto del oficio hoy. Algunas herramientas se pueden tocar. Exposición efímera documental.",
+    "paleta": [
+      "marrón tabaco",
+      "ocre sepia",
+      "hueso"
+    ],
+    "materiales": [
+      "madera clara",
+      "acero oscuro / chapa perforada",
+      "papel"
+    ],
+    "recursos": [
+      "mostradores de oficios con herramientas prestadas",
+      "fichas de origen",
+      "fotos del oficio hoy"
+    ],
+    "kitBase": "",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C62",
+    "familia": "civica",
+    "espacio": "Espacio propio",
+    "sala": "No aplica: espacio propio",
+    "duracion": "1 semana",
+    "personas": "201–500 (estimado)",
+    "tema": "La plaza como lugar de reunión",
+    "concepto": "La plaza como asamblea abierta: lo que el barrio decidió y celebró al aire libre.",
+    "propuesta": "Un círculo de paneles bajos en el centro de la plaza, como una ronda de asamblea. Cada panel muestra un tipo de reunión vecinal (una asamblea, un reclamo, una fiesta), con relatos y fotos que aportan los propios vecinos. En el centro queda un espacio libre para sentarse en ronda. Intervención espacial.",
+    "paleta": [
+      "verde oliva",
+      "hueso",
+      "rojo activo"
+    ],
+    "materiales": [
+      "madera clara",
+      "vinilo mate"
+    ],
+    "recursos": [
+      "círculo de paneles bajos con relatos y fotos de vecinos",
+      "centro libre para sentarse en ronda"
+    ],
+    "kitBase": "",
+    "dimensiones": [
+      "Visual",
+      "Sonora",
+      "Espacial / corporal"
+    ]
+  },
+  {
+    "id": "C63",
+    "familia": "artistica",
+    "espacio": "Espacio propio",
+    "sala": "No aplica: espacio propio",
+    "duracion": "1 a 3 meses",
+    "personas": "51–100 (estimado)",
+    "tema": "Un taller de grabado del barrio",
+    "concepto": "Estampar para recordar: el taller como lugar donde se aprende con otros.",
+    "propuesta": "En las salas, las estampas del taller cuelgan de hilos a distintas alturas, junto a las matrices que las hicieron, para ver el antes y el después de cada imagen. Una ficha cuenta quién la hizo y qué aprendió. Exposición efímera.",
+    "paleta": [
+      "negro tinta",
+      "gris papel",
+      "ocre sepia"
+    ],
+    "materiales": [
+      "papel",
+      "hilo o cuerda fina",
+      "madera clara"
+    ],
+    "recursos": [
+      "estampas colgadas junto a sus matrices",
+      "fichas de autoría y aprendizaje"
+    ],
+    "kitBase": "",
+    "dimensiones": [
+      "Visual",
+      "Material / táctil",
+      "Espacial / corporal"
+    ]
+  }
+]

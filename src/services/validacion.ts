@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { ESPACIO, PASOS, TEXTOS_FORMULARIO, type Paso } from '../content/formSchema'
-import { salaPorId } from './catalogo'
+import { salasPorIds } from './catalogo'
 import type { Respuestas } from './proyectos'
 
 const { errores } = TEXTOS_FORMULARIO
@@ -26,7 +26,7 @@ function validarTexto(valor: string, paso: Paso): string | null {
 export function validarEspacio(r: Respuestas): string | null {
   const e = r.espacio
   if (!e.modo) return ESPACIO.modoVacio
-  if (e.modo === 'catalogo') return salaPorId(e.catalogoId) ? null : ESPACIO.catalogoVacio
+  if (e.modo === 'catalogo') return salasPorIds(e.salaIds).length ? null : ESPACIO.catalogoVacio
 
   for (const campo of ESPACIO.camposPropios) {
     const valor = e.propio[campo.id]

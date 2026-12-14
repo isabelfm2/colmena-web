@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GRILLA_PASOS as G } from '../../config/nosotras'
-import { crucesGrilla, segmentosGrilla } from '../../content/grillaPasos'
 import { pasos } from '../../content/nosotras'
+import { armarGrilla } from '../../lib/grillaPasos'
 import '../../styles/nosotras.css'
 
 const limitar = (x) => Math.min(1, Math.max(0, x))
@@ -11,8 +11,8 @@ const limitar = (x) => Math.min(1, Math.max(0, x))
  *
  * Un único SVG cubre todo el bloque (de "01" al final de lo que se pone adentro,
  * `children`: el botón de cierre). Es decorativo: aria-hidden y sin eventos.
- * Las líneas vienen de src/content/grillaPasos.ts (generadas con semilla fija),
- * ordenadas por su lugar en la diagonal, y se dibujan según el scroll: las
+ * Las líneas las arma src/lib/grillaPasos.ts para el tamaño del bloque (hexágonos
+ * siempre regulares, con semilla fija), ordenadas por su lugar en la diagonal, y se dibujan según el scroll: las
  * sólidas con stroke-dashoffset (pathLength = 1) y las punteadas con opacidad.
  * Un solo listener de scroll (passive) y un requestAnimationFrame. Con "reducir
  * movimiento" la grilla ya está dibujada.
@@ -40,26 +40,16 @@ export default function PasosConGrilla({ children }) {
     return () => observador.disconnect()
   }, [])
 
-  // Las líneas en pixeles para este tamaño.
-  const lineas = useMemo(() => {
-    const { ancho: W, alto: H } = medida
-    return segmentosGrilla.map(([x1, y1, x2, y2, punteada, espesor, opacidad, orden]) => ({
-      d: `M${(x1 * W).toFixed(1)} ${(y1 * H).toFixed(1)}L${(x2 * W).toFixed(1)} ${(y2 * H).toFixed(1)}`,
-      punteada: punteada === 1,
-      espesor,
-      opacidad,
-      orden,
-    }))
-  }, [medida])
+  // La red se vuelve a armar para cada tamaño (más o menos filas, sin estirarse).
+  const grilla = useMemo(() => armarGrilla(medida.ancho, medida.alto), [medida])
+  const lineas = useMemo(
+    () => grilla.segmentos.map(({ s: [x1, y1, x2, y2], ...resto }) => ({ ...resto, d: `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}` })),
+    [grilla],
+  )
   const cruz = useMemo(() => {
-    const { ancho: W, alto: H } = medida
     const b = G.brazoCruz
-    return crucesGrilla.map(([x, y, opacidad, orden]) => {
-      const px = x * W
-      const py = y * H
-      return { d: `M${px - b} ${py}H${px + b}M${px} ${py - b}V${py + b}`, opacidad, orden }
-    })
-  }, [medida])
+    return grilla.cruces.map(({ x, y, opacidad, orden }) => ({ d: `M${x - b} ${y}H${x + b}M${x} ${y - b}V${y + b}`, opacidad, orden }))
+  }, [grilla])
 
   // El dibujo avanza con el scroll.
   useEffect(() => {

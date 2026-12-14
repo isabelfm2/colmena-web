@@ -6,9 +6,8 @@
 // ─────────────────────────────────────────────────────────────
 
 import { ESPACIO, PASOS } from '../content/formSchema'
-import { M2_SIN_DATO } from '../config/filtros'
 import { medidasDelModelo } from '../config/viewer'
-import { salaPorId } from './catalogo'
+import { salasPorIds } from './catalogo'
 import espacios from '../data/espacios.json'
 import type { Respuestas } from './proyectos'
 
@@ -32,7 +31,7 @@ export interface Sala {
   lugar: string
   tipo: string
   m2: number
-  /** true si el catálogo no trae la superficie y se usó M2_SIN_DATO. */
+  /** true si la superficie es una estimación (el catálogo no la trae). */
   m2Estimado?: boolean
   alturaM: number | null
   modelo: string
@@ -58,17 +57,20 @@ const aNumero = (v: string) => Number(String(v).replace(',', '.'))
 export function salaDeRespuestas(r: Respuestas): Sala | null {
   const e = r.espacio
   if (e.modo === 'catalogo') {
-    const s = salaPorId(e.catalogoId)
-    if (!s) return null
-    const medidas = s.modelo ? medidasDelModelo(s.modelo) : null
+    const elegidas = salasPorIds(e.salaIds)
+    if (!elegidas.length) return null
+    // Varias salas: se suman las superficies y manda la altura más baja.
+    // El modelo 3D y sus medidas solo aplican cuando es una sola.
+    const unica = elegidas.length === 1 ? elegidas[0] : null
+    const medidas = unica?.modelo ? medidasDelModelo(unica.modelo) : null
     return {
-      nombre: s.nombre,
-      lugar: s.espacio,
-      tipo: s.tipo ?? '',
-      m2: medidas ? Math.round(medidas.ancho * medidas.fondo) : (s.m2 ?? M2_SIN_DATO),
-      m2Estimado: !medidas && s.m2 === null,
-      alturaM: medidas ? medidas.alto : s.alturaM,
-      modelo: s.modelo,
+      nombre: elegidas.map((x) => x.nombre).join(', '),
+      lugar: elegidas[0].espacio,
+      tipo: [...new Set(elegidas.flatMap((x) => (x.tipo ? [x.tipo] : [])))].join(', '),
+      m2: medidas ? Math.round(medidas.ancho * medidas.fondo) : Math.round(elegidas.reduce((n, x) => n + x.m2, 0)),
+      m2Estimado: !medidas && elegidas.some((x) => x.aproximados.superficie),
+      alturaM: medidas ? medidas.alto : Math.min(...elegidas.map((x) => x.alturaM)),
+      modelo: unica?.modelo ?? '',
       propia: false,
       interior: medidas ? { ancho: medidas.ancho, fondo: medidas.fondo, alto: medidas.alto } : undefined,
     }

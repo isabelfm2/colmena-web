@@ -50,7 +50,7 @@
 //  (2,75 m) dentro de las zonas de "Ejecutar".
 // ─────────────────────────────────────────────────────────────
 
-import { M2_SIN_DATO, PERSONAS_POR_DIA, personasPorValor } from '../config/filtros'
+import { PERSONAS_POR_DIA, personasPorValor } from '../config/filtros'
 import piezasJson from '../data/piezas_generador.json'
 import { getMemoriaColors, type TipoMemoria as Familia } from '../lib/memoria'
 import type { Sala } from './formato'
@@ -159,7 +159,7 @@ const redondear = (n: number, d = 2) => Number(n.toFixed(d))
 export function generateExperience(respuestas: Respuestas, sala: Sala): ExperienciaArmada {
   const advertencias: string[] = []
   if (sala.m2Estimado) {
-    advertencias.push(`El catálogo no trae la superficie de esta sala: la propuesta se armó con ${M2_SIN_DATO} m².`)
+    advertencias.push(`La superficie de esta sala es aproximada: la propuesta se armó con ≈ ${sala.m2} m².`)
   }
   const tipo = TIPOS_DE_MEMORIA[respuestas.tipoMemoria] ?? TIPOS_DE_MEMORIA.artistica
   const colores = getMemoriaColors(tipo.familia)
